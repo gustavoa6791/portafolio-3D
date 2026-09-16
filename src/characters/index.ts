@@ -1,0 +1,7 @@
+export { Knight } from './Knight'
+export { Barbarian } from './Barbarian'
+export { Mage } from './Mage'
+export { Ranger } from './Ranger'
+export { Rogue } from './Rogue'
+export { RogueHooded } from './RogueHooded'
+export { ControllableCharacter } from './ControllableCharacter'
