@@ -1,45 +1,33 @@
-import { useGLTF, useAnimations } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
+import { useAnimations } from '@react-three/drei'
 import { useEffect, useRef } from 'react'
-import type { AnimationClip, Group } from 'three'
-import { useArrowKeys } from './useArrowKeys'
+import type { AnimationAction, AnimationClip, Group } from 'three'
 
 export type MovementClips = {
   idle: string
   walk: string
 }
 
-export function useCharacter(
-  characterPath: string,
-  animationClips: AnimationClip[],
-  clips: MovementClips,
-) {
+const CROSSFADE_SECONDS = 0.1
+
+function playClip(actions: Record<string, AnimationAction | null>, name: string) {
+  Object.entries(actions).forEach(([clipName, action]) => {
+    if (clipName !== name) action?.fadeOut(CROSSFADE_SECONDS)
+  })
+  actions[name]?.reset().fadeIn(CROSSFADE_SECONDS).play()
+}
+
+// `moving` decide entre `clips.idle`/`clips.walk`. No sabe de teclado ni de
+// IA — eso lo decide quien llama (player/ControllableCharacter, o a futuro
+// un enemyAI), asi este hook sirve igual para el jugador y para enemigos.
+// El modelo (mesh+skeleton) lo carga el `Model` generado por gltfjsx, no
+// este hook — solo se le pide que sea hijo del `group` que devolvemos.
+export function useCharacter(animationClips: AnimationClip[], clips: MovementClips, moving = false) {
   const group = useRef<Group>(null)
-  const { scene } = useGLTF(characterPath)
   const { actions } = useAnimations(animationClips, group)
-  const keys = useArrowKeys()
-  const isMoving = useRef(false)
 
   useEffect(() => {
-    const action = actions[clips.idle]
-    action?.reset().fadeIn(0.3).play()
-    return () => {
-      action?.fadeOut(0.3)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [actions])
+    playClip(actions, moving ? clips.walk : clips.idle)
+  }, [moving, actions, clips.idle, clips.walk])
 
-  useFrame(() => {
-    const { forward, backward, left, right } = keys.current
-    const moving = forward || backward || left || right
-    if (moving === isMoving.current) return
-    isMoving.current = moving
-
-    const next = moving ? clips.walk : clips.idle
-    const prev = moving ? clips.idle : clips.walk
-    actions[prev]?.fadeOut(0.2)
-    actions[next]?.reset().fadeIn(0.2).play()
-  })
-
-  return { group, scene, actions }
+  return { group, actions }
 }

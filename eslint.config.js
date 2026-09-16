@@ -18,5 +18,9 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // react-three-fiber requires mutating three.js objects (camera, scene, gl)
+      'react-hooks/immutability': 'off',
+    },
   },
 ])

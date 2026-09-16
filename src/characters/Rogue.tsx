@@ -1,25 +1,29 @@
 import type { JSX } from 'react'
 import { useGLTF } from '@react-three/drei'
-import characterUrl from '../assets/Characters/Rogue.glb'
 import generalUrl from '../assets/Animations/Rig_Medium_General.glb'
 import movementBasicUrl from '../assets/Animations/Rig_Medium_MovementBasic.glb'
 import movementAdvancedUrl from '../assets/Animations/Rig_Medium_MovementAdvanced.glb'
 import { useCharacter } from './useCharacter'
+import { Model as RogueMesh } from './models/RogueModel'
 
-export function Rogue(props: JSX.IntrinsicElements['group']) {
+type RogueProps = JSX.IntrinsicElements['group'] & {
+  moving?: boolean
+}
+
+export function Rogue({ moving, ...props }: RogueProps) {
   const { animations: general } = useGLTF(generalUrl)
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: movementAdvanced } = useGLTF(movementAdvancedUrl)
 
-  const { group, scene } = useCharacter(
-    characterUrl,
+  const { group } = useCharacter(
     [...general, ...movementBasic, ...movementAdvanced],
     { idle: 'Idle_A', walk: 'Walking_A' },
+    moving,
   )
 
   return (
     <group ref={group} {...props}>
-      <primitive object={scene} />
+      <RogueMesh />
     </group>
   )
 }
