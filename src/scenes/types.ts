@@ -1,6 +1,6 @@
-export type SceneId = 'hub' | 'profile'
+import type { Vec3 } from '../types'
 
-export type Vec3 = [number, number, number]
+export type SceneId = 'hub' | 'profile'
 
 // A donde lleva una puerta: la escena destino y el punto donde aparece el
 // jugador (dentro de la sala, a una celda de distancia de la puerta de
@@ -13,6 +13,8 @@ export type SceneTarget = {
 // `facing` es el angulo (rotation.y) con el que el personaje debe aparecer en
 // la escena destino: el mismo sentido en que cruzo la puerta (puerta de arriba
 // -> mirando hacia arriba, de la derecha -> hacia la derecha, etc.).
+export type NavigateHandler = (target: SceneTarget, facing: number) => void
+
 export type SceneProps = {
-  onNavigate: (target: SceneTarget, facing: number) => void
+  onNavigate: NavigateHandler
 }

@@ -1,7 +1,7 @@
-import { Environment } from '@react-three/drei'
-import { FloorTile, floorTiles, compileFloorGrid } from '../props'
-import type { FloorGridCell } from '../props'
+import { FloorTile, floorTiles, compileFloorGrid } from '../../props'
+import type { FloorGridCell } from '../../props'
 
+// Escena de pruebas (no esta en el registro; las luces las pone App).
 // Sala de 10x10 celdas (20x20 unidades) — mismo tamaño que la prueba inicial
 // (5x5 de floorTileLarge a 4u cada uno). Acá en vez de un solo tipo de piso
 // repetido, cada zona usa el tile que le corresponde segun su nombre:
@@ -31,9 +31,6 @@ const ROOM_CENTER_OFFSET = 10
 export function TestFloorScene() {
   return (
     <>
-      <ambientLight intensity={0.6} />
-      <directionalLight position={[5, 5, 5]} intensity={1} />
-      <Environment preset="forest" />
       {placements.map((placement, i) => (
         <FloorTile
           key={i}

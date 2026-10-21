@@ -1,0 +1,13 @@
+.scene-fade {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity;
+  transition-timing-function: ease;
+}
+
+.scene-fade[data-active='true'] {
+  opacity: 1;
+}

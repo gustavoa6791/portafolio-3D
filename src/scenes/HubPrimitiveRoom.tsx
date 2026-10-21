@@ -1,5 +1,5 @@
-import { PrimitiveRoom } from './PrimitiveRoom'
-import type { DoorConfig } from './PrimitiveRoom'
+import { PrimitiveRoom } from './room'
+import type { DoorConfig } from './room'
 import { SPAWNS } from './spawns'
 import type { SceneProps } from './types'
 
@@ -33,6 +33,6 @@ const DOORS: Record<string, DoorConfig> = {
   c: { color: '#999999' },
 }
 
-export function HubPrimitiveScene({ onNavigate }: SceneProps) {
+export function HubPrimitiveRoom({ onNavigate }: SceneProps) {
   return <PrimitiveRoom map={ROOM} doors={DOORS} onNavigate={onNavigate} />
 }

@@ -1,6 +1,6 @@
 import { RigidBody } from '@react-three/rapier'
-import { PrimitiveRoom } from './PrimitiveRoom'
-import type { DoorConfig } from './PrimitiveRoom'
+import { BoxProp, PrimitiveRoom } from './room'
+import type { DoorConfig } from './room'
 import { SPAWNS } from './spawns'
 import type { SceneProps } from './types'
 
@@ -25,18 +25,6 @@ const ROOM = [
 
 const DOORS: Record<string, DoorConfig> = {
   b: { color: '#3366cc', target: { scene: 'hub', spawn: SPAWNS.hub.fromProfile } },
-}
-
-// Prop fijo con colision: caja de `size` centrada en `position`.
-function BoxProp({ position, size, color }: { position: [number, number, number]; size: [number, number, number]; color: string }) {
-  return (
-    <RigidBody type="fixed" colliders="cuboid" friction={0}>
-      <mesh position={position}>
-        <boxGeometry args={size} />
-        <meshStandardMaterial color={color} />
-      </mesh>
-    </RigidBody>
-  )
 }
 
 export function ProfilePrimitiveRoom({ onNavigate }: SceneProps) {

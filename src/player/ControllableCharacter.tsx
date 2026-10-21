@@ -4,8 +4,10 @@ import type { RapierRigidBody } from '@react-three/rapier'
 import { Children, cloneElement, isValidElement, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
 import type { Group } from 'three'
-import { useArrowKeys, useKeyPress } from '../input'
+import { useKeyPress } from '../input'
+import type { Vec3 } from '../types'
 import { useFollowCamera } from './useFollowCamera'
+import { useMovementInput } from './useMovementInput'
 import type { CameraBounds } from './useFollowCamera'
 
 type ControllableCharacterProps = {
@@ -13,7 +15,7 @@ type ControllableCharacterProps = {
   speed?: number
   // Punto de aparicion (y = 0.2 pa que caiga sobre el piso). Solo se lee al
   // montar; pa moverlo a otra sala se remonta el componente con otro `key`.
-  position?: [number, number, number]
+  position?: Vec3
   // Hacia donde mira al aparecer (rotation.y; 0 = hacia la camara, PI = hacia
   // arriba). Despues lo manda la direccion de movimiento.
   facing?: number
@@ -23,8 +25,6 @@ type ControllableCharacterProps = {
   // piso y el muro de cada costado (ver useFollowCamera).
   cameraBounds?: CameraBounds
 }
-
-const NO_INPUT = { forward: false, backward: false, left: false, right: false }
 
 // Capsula del personaje: radio 0.5 + 2 * 0.6 de cuerpo = 2.2 de alto total
 // (el modelo mide ~2.17). Con radio 0.5 pasa por puertas de 4 unidades.
@@ -41,7 +41,7 @@ export function ControllableCharacter({
 }: ControllableCharacterProps) {
   const body = useRef<RapierRigidBody>(null)
   const group = useRef<Group>(null)
-  const keys = useArrowKeys()
+  const readInput = useMovementInput(disabled)
   const jumpTrigger = useKeyPress('s')
   const isMovingRef = useRef(false)
   const [isMoving, setIsMoving] = useState(false)
@@ -49,16 +49,8 @@ export function ControllableCharacter({
   useFrame(() => {
     const rigidBody = body.current
     if (!rigidBody || !group.current) return
-    const { forward, backward, left, right } = disabled ? NO_INPUT : keys.current
-
-    let dx = 0
-    let dz = 0
-    if (forward) dz -= 1
-    if (backward) dz += 1
-    if (left) dx -= 1
-    if (right) dx += 1
-
-    const moving = dx !== 0 || dz !== 0
+    const { x, z } = readInput()
+    const moving = x !== 0 || z !== 0
     if (moving !== isMovingRef.current) {
       isMovingRef.current = moving
       setIsMoving(moving)
@@ -67,12 +59,8 @@ export function ControllableCharacter({
     const { y: velocityY } = rigidBody.linvel()
 
     if (moving) {
-      const length = Math.hypot(dx, dz)
-      dx /= length
-      dz /= length
-
-      rigidBody.setLinvel({ x: dx * speed, y: velocityY, z: dz * speed }, true)
-      group.current.rotation.y = Math.atan2(dx, dz)
+      rigidBody.setLinvel({ x: x * speed, y: velocityY, z: z * speed }, true)
+      group.current.rotation.y = Math.atan2(x, z)
     } else {
       rigidBody.setLinvel({ x: 0, y: velocityY, z: 0 }, true)
     }
