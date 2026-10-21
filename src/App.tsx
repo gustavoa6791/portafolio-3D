@@ -1,8 +1,9 @@
-import { Suspense } from 'react'
+import { Suspense, useCallback, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
 import { RogueHooded } from './characters'
+import { LoadingScreen, OnReady } from './loading'
 import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ControllableCharacter } from './player'
 import { ROOM_CAMERA_BOUNDS, SCENES } from './scenes'
@@ -11,6 +12,8 @@ import './App.css'
 function App() {
   const { scene, spawn, facing, fading, navigate } = useSceneNavigation()
   const Scene = SCENES[scene]
+  const [ready, setReady] = useState(false)
+  const markReady = useCallback(() => setReady(true), [])
 
   return (
     <>
@@ -31,8 +34,10 @@ function App() {
               <RogueHooded />
             </ControllableCharacter>
           </Physics>
+          <OnReady onReady={markReady} />
         </Suspense>
       </Canvas>
+      <LoadingScreen ready={ready} />
       <SceneFade active={fading} durationMs={FADE_MS} />
     </>
   )

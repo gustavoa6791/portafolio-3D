@@ -1,0 +1,46 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #000;
+  color: #e8d3b5;
+  font-family: system-ui, sans-serif;
+  transition: opacity 0.5s ease;
+}
+
+.loading-screen[data-hidden='true'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-screen__label {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.loading-screen__track {
+  width: min(240px, 60vw);
+  height: 4px;
+  background: #2b1f14;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-screen__bar {
+  height: 100%;
+  background: #c98a4b;
+  transition: width 0.2s ease;
+}
+
+.loading-screen__percent {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.7;
+}

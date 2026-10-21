@@ -5,9 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>portafolio</title>
+    <!-- Antes de que cargue el JS: fondo negro y el mismo texto de carga que
+         muestra LoadingScreen, pa que no se vea la pagina en blanco. -->
+    <style>
+      body { background: #000; }
+      .boot { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+        color: #e8d3b5; font: 1rem system-ui, sans-serif; letter-spacing: 0.3em; text-transform: uppercase; }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><div class="boot">Cargando</div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
