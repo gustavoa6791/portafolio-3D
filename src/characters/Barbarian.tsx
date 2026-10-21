@@ -15,11 +15,7 @@ export function Barbarian({ moving, ...props }: BarbarianProps) {
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: combatMelee } = useGLTF(combatMeleeUrl)
 
-  const { group } = useCharacter(
-    [...general, ...movementBasic, ...combatMelee],
-    { idle: 'Idle_A', walk: 'Walking_A' },
-    moving,
-  )
+  const { group } = useCharacter([general, movementBasic, combatMelee], moving ? 'Walking_A' : 'Idle_A')
 
   return (
     <group ref={group} {...props}>

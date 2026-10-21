@@ -15,11 +15,7 @@ export function Rogue({ moving, ...props }: RogueProps) {
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: movementAdvanced } = useGLTF(movementAdvancedUrl)
 
-  const { group } = useCharacter(
-    [...general, ...movementBasic, ...movementAdvanced],
-    { idle: 'Idle_A', walk: 'Walking_A' },
-    moving,
-  )
+  const { group } = useCharacter([general, movementBasic, movementAdvanced], moving ? 'Walking_A' : 'Idle_A')
 
   return (
     <group ref={group} {...props}>

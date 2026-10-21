@@ -15,11 +15,7 @@ export function Ranger({ moving, ...props }: RangerProps) {
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: combatRanged } = useGLTF(combatRangedUrl)
 
-  const { group } = useCharacter(
-    [...general, ...movementBasic, ...combatRanged],
-    { idle: 'Idle_A', walk: 'Walking_A' },
-    moving,
-  )
+  const { group } = useCharacter([general, movementBasic, combatRanged], moving ? 'Walking_A' : 'Idle_A')
 
   return (
     <group ref={group} {...props}>

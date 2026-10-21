@@ -1,1 +1,7 @@
 export { TestGridScene } from './TestGridScene'
+export { TestFloorScene } from './TestFloorScene'
+export { HubPrimitiveScene } from './HubPrimitiveScene'
+export { ProfilePrimitiveRoom } from './ProfilePrimitiveRoom'
+export { SPAWNS } from './spawns'
+export { ROOM_CAMERA_BOUNDS } from './layout'
+export type { SceneId, SceneProps, SceneTarget, Vec3 } from './types'

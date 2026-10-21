@@ -8,17 +8,18 @@ import { Model as RogueHoodedMesh } from './models/Rogue_HoodedModel'
 
 type RogueHoodedProps = JSX.IntrinsicElements['group'] & {
   moving?: boolean
+  jumpTrigger?: number
 }
 
-export function RogueHooded({ moving, ...props }: RogueHoodedProps) {
+export function RogueHooded({ moving, jumpTrigger, ...props }: RogueHoodedProps) {
   const { animations: general } = useGLTF(generalUrl)
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: movementAdvanced } = useGLTF(movementAdvancedUrl)
 
   const { group } = useCharacter(
-    [...general, ...movementBasic, ...movementAdvanced],
-    { idle: 'Idle_A', walk: 'Walking_A' },
-    moving,
+    [general, movementBasic, movementAdvanced],
+    moving ? 'Walking_A' : 'Idle_A',
+    jumpTrigger ? { clip: 'Jump_Full_Short', id: jumpTrigger, verticalArc: 1.2 } : null,
   )
 
   return (

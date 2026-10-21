@@ -15,11 +15,7 @@ export function Mage({ moving, ...props }: MageProps) {
   const { animations: movementBasic } = useGLTF(movementBasicUrl)
   const { animations: special } = useGLTF(specialUrl)
 
-  const { group } = useCharacter(
-    [...general, ...movementBasic, ...special],
-    { idle: 'Idle_A', walk: 'Walking_A' },
-    moving,
-  )
+  const { group } = useCharacter([general, movementBasic, special], moving ? 'Walking_A' : 'Idle_A')
 
   return (
     <group ref={group} {...props}>

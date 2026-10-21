@@ -1,35 +1,55 @@
-import { useFrame, useThree } from '@react-three/fiber'
+import { useFrame } from '@react-three/fiber'
+import { CapsuleCollider, RigidBody } from '@react-three/rapier'
+import type { RapierRigidBody } from '@react-three/rapier'
 import { Children, cloneElement, isValidElement, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
-import { Vector3, type Group } from 'three'
-import { useArrowKeys } from '../input'
+import type { Group } from 'three'
+import { useArrowKeys, useKeyPress } from '../input'
+import { useFollowCamera } from './useFollowCamera'
+import type { CameraBounds } from './useFollowCamera'
 
 type ControllableCharacterProps = {
   children: React.ReactNode
   speed?: number
+  // Punto de aparicion (y = 0.2 pa que caiga sobre el piso). Solo se lee al
+  // montar; pa moverlo a otra sala se remonta el componente con otro `key`.
+  position?: [number, number, number]
+  // Hacia donde mira al aparecer (rotation.y; 0 = hacia la camara, PI = hacia
+  // arriba). Despues lo manda la direccion de movimiento.
+  facing?: number
+  // Ignora el teclado y frena al personaje (ej. durante una transicion).
+  disabled?: boolean
+  // Limites de la sala: la camara se detiene cuando se ve el borde sur del
+  // piso y el muro de cada costado (ver useFollowCamera).
+  cameraBounds?: CameraBounds
 }
 
-// atan(9/10) ~= 42 grados desde la horizontal, mismo angulo, mas lejos.
+const NO_INPUT = { forward: false, backward: false, left: false, right: false }
 
-//  (0, 9, 10)  (0, 11, 12.2)    (0, 16, 17.8)   (0, 20, 22.2)
+// Capsula del personaje: radio 0.5 + 2 * 0.6 de cuerpo = 2.2 de alto total
+// (el modelo mide ~2.17). Con radio 0.5 pasa por puertas de 4 unidades.
+const CAPSULE_RADIUS = 0.5
+const CAPSULE_HALF_HEIGHT = 0.6
 
-const CAMERA_OFFSET = new Vector3(0, 12, 15)
-const LOOK_HEIGHT = 0.6
-const HORIZONTAL_DOLLY_FACTOR = 0.06
-
-const lookAtPos = new Vector3()
-
-export function ControllableCharacter({ children, speed = 3 }: ControllableCharacterProps) {
+export function ControllableCharacter({
+  children,
+  speed = 3,
+  position = [0, 0.2, 0],
+  facing = 0,
+  disabled = false,
+  cameraBounds,
+}: ControllableCharacterProps) {
+  const body = useRef<RapierRigidBody>(null)
   const group = useRef<Group>(null)
   const keys = useArrowKeys()
-  const { camera } = useThree()
-  const lagX = useRef<number | null>(null)
+  const jumpTrigger = useKeyPress('s')
   const isMovingRef = useRef(false)
   const [isMoving, setIsMoving] = useState(false)
 
-  useFrame((_, delta) => {
-    if (!group.current) return
-    const { forward, backward, left, right } = keys.current
+  useFrame(() => {
+    const rigidBody = body.current
+    if (!rigidBody || !group.current) return
+    const { forward, backward, left, right } = disabled ? NO_INPUT : keys.current
 
     let dx = 0
     let dz = 0
@@ -44,42 +64,39 @@ export function ControllableCharacter({ children, speed = 3 }: ControllableChara
       setIsMoving(moving)
     }
 
+    const { y: velocityY } = rigidBody.linvel()
+
     if (moving) {
       const length = Math.hypot(dx, dz)
       dx /= length
       dz /= length
 
-      group.current.position.x += dx * speed * delta
-      group.current.position.z += dz * speed * delta
+      rigidBody.setLinvel({ x: dx * speed, y: velocityY, z: dz * speed }, true)
       group.current.rotation.y = Math.atan2(dx, dz)
+    } else {
+      rigidBody.setLinvel({ x: 0, y: velocityY, z: 0 }, true)
     }
-
-    const targetX = group.current.position.x
-    if (lagX.current === null) lagX.current = targetX
-
-    const smoothing = 1 - Math.pow(0.001, delta)
-    lagX.current += (targetX - lagX.current) * smoothing
-    const dollyScale = 1 + Math.abs(targetX - lagX.current) * HORIZONTAL_DOLLY_FACTOR
-
-    const idealY = group.current.position.y + CAMERA_OFFSET.y * dollyScale
-    const idealZ = group.current.position.z + CAMERA_OFFSET.z * dollyScale
-
-    camera.position.x = targetX
-    camera.position.y = camera.position.y + (idealY - camera.position.y) * smoothing
-    camera.position.z = camera.position.z + (idealZ - camera.position.z) * smoothing
-
-    lookAtPos.copy(group.current.position)
-    lookAtPos.y += LOOK_HEIGHT
-    camera.lookAt(lookAtPos)
   })
 
+  useFollowCamera(group, cameraBounds)
+
   return (
-    <group ref={group}>
-      {Children.map(children, (child) =>
-        isValidElement(child)
-          ? cloneElement(child as ReactElement<{ moving?: boolean }>, { moving: isMoving })
-          : child,
-      )}
-    </group>
+    <RigidBody ref={body} colliders={false} lockRotations position={position}>
+      <CapsuleCollider
+        args={[CAPSULE_HALF_HEIGHT, CAPSULE_RADIUS]}
+        position={[0, CAPSULE_HALF_HEIGHT + CAPSULE_RADIUS, 0]}
+        friction={0}
+      />
+      <group ref={group} rotation-y={facing}>
+        {Children.map(children, (child) =>
+          isValidElement(child)
+            ? cloneElement(child as ReactElement<{ moving?: boolean; jumpTrigger?: number }>, {
+                moving: isMoving,
+                jumpTrigger,
+              })
+            : child,
+        )}
+      </group>
+    </RigidBody>
   )
 }
