@@ -19,11 +19,7 @@ function App() {
           <ambientLight intensity={0.6} />
           <directionalLight position={[5, 5, 5]} intensity={1} />
           <Environment preset="forest" />
-          {/* key={scene}: un mundo fisico nuevo por escena. Al desmontar la
-              escena anterior sus cuerpos fijos quedaban vivos en el mundo y
-              seguian bloqueando (paredes fantasma); recrear el mundo los
-              descarta todos de una vez. */}
-          <Physics key={scene}>
+          <Physics key={scene}>{/* key={scene}: recrear escena descarta elementos de la anterior */}
             <Scene onNavigate={navigate} />
             <ControllableCharacter
               position={spawn}

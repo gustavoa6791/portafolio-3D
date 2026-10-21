@@ -1,5 +1,6 @@
 import { PrimitiveRoom } from './room'
 import type { DoorConfig } from './room'
+import { SECTION_COLORS } from './sections'
 import { SPAWNS } from './spawns'
 import type { SceneProps } from './types'
 
@@ -22,17 +23,15 @@ const ROOM = [
   '##############',
 ]
 
-// Solo Perfil existe por ahora; el resto de puertas se pintan pero no llevan
-// a ningun lado hasta que haya escena destino.
 const DOORS: Record<string, DoorConfig> = {
-  p: { color: '#3366cc', target: { scene: 'profile', spawn: SPAWNS.profile.fromHub } },
-  e: { color: '#cc3333' },
-  x: { color: '#d9b21a' },
-  h: { color: '#33994d' },
-  r: { color: '#e5801a' },
-  c: { color: '#999999' },
+  p: { color: SECTION_COLORS.profile, target: { scene: 'profile', spawn: SPAWNS.profile.fromHub } },
+  e: { color: SECTION_COLORS.studies, target: { scene: 'studies', spawn: SPAWNS.studies.fromHub } },
+  x: { color: SECTION_COLORS.experience, target: { scene: 'experience', spawn: SPAWNS.experience.fromHub } },
+  h: { color: SECTION_COLORS.skills, target: { scene: 'skills', spawn: SPAWNS.skills.fromHub } },
+  r: { color: SECTION_COLORS.projects, target: { scene: 'projects', spawn: SPAWNS.projects.fromHub } },
+  c: { color: SECTION_COLORS.contact, target: { scene: 'contact', spawn: SPAWNS.contact.fromHub } },
 }
 
-export function HubPrimitiveRoom({ onNavigate }: SceneProps) {
+export function HubScene({ onNavigate }: SceneProps) {
   return <PrimitiveRoom map={ROOM} doors={DOORS} onNavigate={onNavigate} />
 }

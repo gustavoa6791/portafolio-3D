@@ -1,6 +1,6 @@
 import type { Vec3 } from '../types'
 
-export type SceneId = 'hub' | 'profile'
+export type SceneId = 'hub' | 'profile' | 'studies' | 'experience' | 'skills' | 'projects' | 'contact'
 
 // A donde lleva una puerta: la escena destino y el punto donde aparece el
 // jugador (dentro de la sala, a una celda de distancia de la puerta de
