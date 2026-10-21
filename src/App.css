@@ -1,3 +1,10 @@
+/* Fondo: negro con un brillo suave en el centro.*/
+body {
+  background-color: #000;
+  background-image: radial-gradient(ellipse at center, #3a4770 0%, #1a2240 50%, #080b14 85%, #000 120%);
+  background-attachment: fixed;
+}
+
 canvas {
   display: block;
   width: 100vw;

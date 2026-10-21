@@ -1,75 +1,40 @@
-# React + TypeScript + Vite
+# Portafolio 3D
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portafolio interactivo: un Hub con una puerta por sección (Perfil, Estudios, Experiencia, Habilidades, Proyectos, Contacto). El personaje camina por el Hub y entra a cada sala por su puerta. Proyecto final de Web 3D.
 
-Currently, two official plugins are available:
+**Stack:** React, TypeScript, Vite, Three.js (React Three Fiber + drei) y Rapier (físicas).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
 
-## React Compiler
+- Node.js 20.19+ o 22.12+ (lo exige Vite 8) y npm.
+- Un navegador reciente con WebGL (Chrome, Edge, Firefox, Safari o Brave).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Uso
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # compilar a dist/
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+**Controles:** flechas para moverse, `S` para saltar.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estructura (`src/`)
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Carpeta | Contenido |
+|---|---|
+| `scenes/` | Hub y salas, registro de escenas y puntos de aparición |
+| `scenes/room/` | Piezas de una sala: muros, puertas, mapa ASCII |
+| `navigation/` | Cambio de escena con fundido |
+| `player/` | Personaje controlable y cámara de seguimiento |
+| `characters/` | Modelos y animaciones |
+| `props/` | Pisos |
+| `input/` | Teclado |
 
-```
+## Agregar una sala
+
+1. Su id en `scenes/types.ts`.
+2. Sus puntos de aparición en `scenes/spawns.ts`.
+3. Su nombre y color en `scenes/sections.ts`.
+4. Su componente en `scenes/registry.ts`.
