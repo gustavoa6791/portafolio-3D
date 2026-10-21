@@ -1,13 +1,16 @@
+import { Billboard, Text } from '@react-three/drei'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { FLOOR_GRID_UNIT } from '../../props'
 import type { NavigateHandler, SceneTarget } from '../types'
-import { COLORS, DOOR_HEIGHT, WALL_HEIGHT } from './constants'
+import { COLORS, DOOR_HEIGHT, LABEL_FONT_SIZE, LABEL_HEIGHT, WALL_HEIGHT } from './constants'
 import { computeDoorGeometry } from './doorGeometry'
 import type { Outward } from './grid'
 import { Blocker, Box, Floor, Shadow } from './primitives'
 
 export type DoorConfig = {
   color: string
+  // Letrero que flota sobre la puerta (HU-03: saber a que sala lleva).
+  label?: string
   target?: SceneTarget
 }
 
@@ -30,7 +33,7 @@ type DoorProps = DoorConfig & {
 //    que el personaje no se salga ni se caiga mientras esta en la sombra.
 // Solo el jugador es un cuerpo dinamico, asi que cualquier interseccion con
 // el sensor es el jugador.
-export function Door({ x, z, out, color, target, onNavigate }: DoorProps) {
+export function Door({ x, z, out, color, label, target, onNavigate }: DoorProps) {
   const isBottom = out[1] === 1
   const g = computeDoorGeometry(x, z, out)
 
@@ -48,6 +51,20 @@ export function Door({ x, z, out, color, target, onNavigate }: DoorProps) {
         <Shadow position={g.floorPosition} size={g.floorSize} />
       ) : (
         <Shadow position={g.shadowPosition} size={g.shadowSize} />
+      )}
+      {label && (
+        <Billboard position={[x, LABEL_HEIGHT, z]}>
+          <Text
+            fontSize={LABEL_FONT_SIZE}
+            color={COLORS.labelText}
+            outlineWidth={0.06}
+            outlineColor={COLORS.labelOutline}
+            anchorX="center"
+            anchorY="middle"
+          >
+            {label}
+          </Text>
+        </Billboard>
       )}
       <RigidBody type="fixed" colliders={false}>
         <Blocker position={g.floorPosition} size={g.floorSize} />

@@ -1,4 +1,5 @@
 import type { Vec3 } from '../types'
+import type { SectionId } from './sections'
 import type { SceneId } from './types'
 
 // Donde aparece el jugador al entrar a cada sala, segun de donde venga.
@@ -35,12 +36,15 @@ const sideSpawn = (side: 'left' | 'right', row: number): Vec3 => [
 export const SPAWNS = {
   hub: {
     start: [0, 0.2, 9.5],
-    fromProfile: [-7, 0.2, -9.75],
-    fromStudies: [7, 0.2, -9.75],
-    fromExperience: [-11.75, 0.2, -3],
-    fromSkills: [11.75, 0.2, -3],
-    fromProjects: [-11.75, 0.2, 5],
-    fromContact: [11.75, 0.2, 5],
+    // Al volver de cada sala: delante de su puerta (ver el mapa en HubScene.tsx).
+    from: {
+      profile: [-7, 0.2, -9.75],
+      studies: [7, 0.2, -9.75],
+      experience: [-11.75, 0.2, -3],
+      skills: [11.75, 0.2, -3],
+      projects: [-11.75, 0.2, 5],
+      contact: [11.75, 0.2, 5],
+    } satisfies Record<SectionId, Vec3>,
   },
   profile: { fromHub: bottomSpawn(BOTTOM_DOOR_COLS.profile) },
   studies: { fromHub: bottomSpawn(BOTTOM_DOOR_COLS.studies) },
@@ -48,4 +52,4 @@ export const SPAWNS = {
   skills: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.skills) },
   projects: { fromHub: sideSpawn('right', SIDE_DOOR_ROWS.projects) },
   contact: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.contact) },
-} satisfies Record<SceneId, Record<string, Vec3>>
+} satisfies Record<SceneId, Record<string, Vec3 | Record<string, Vec3>>>

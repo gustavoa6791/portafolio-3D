@@ -1,13 +1,12 @@
 import { RigidBody } from '@react-three/rapier'
 import { BoxProp, PrimitiveRoom } from './room'
 import { exitToHub, singleExitMap } from './room/presets'
-import { SECTION_COLORS } from './sections'
 import { BOTTOM_DOOR_COLS } from './spawns'
 import type { SceneProps } from './types'
 
 // Sala Perfil
 const MAP = singleExitMap('bottom', BOTTOM_DOOR_COLS.profile)
-const DOORS = exitToHub(SECTION_COLORS.profile, 'fromProfile')
+const DOORS = exitToHub('profile')
 
 export function ProfileScene({ onNavigate }: SceneProps) {
   return (

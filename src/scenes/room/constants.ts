@@ -21,6 +21,10 @@ export const DOOR_BLOCKER_THICKNESS = 0.4
 export const EDGE_HEIGHT = 0.3
 export const EDGE_THICKNESS = 0.5
 
+// Letrero flotante de cada puerta: se dibuja sobre el borde superior del muro.
+export const LABEL_HEIGHT = WALL_HEIGHT + 0.9
+export const LABEL_FONT_SIZE = 0.7
+
 export const COLORS = {
   wall: '#4d4d4d',
   floor: '#e0e0e0',
@@ -28,6 +32,8 @@ export const COLORS = {
   slab: '#bdb8c8',
   shadow: '#000000',
   edge: '#2b2b2b',
+  labelText: '#ffffff',
+  labelOutline: '#000000',
 }
 
 export const ROOM_CAMERA_BOUNDS = {

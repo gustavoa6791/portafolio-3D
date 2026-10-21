@@ -1,6 +1,7 @@
 import { PrimitiveRoom } from './room'
 import type { DoorConfig } from './room'
-import { SECTION_COLORS } from './sections'
+import { SECTIONS } from './sections'
+import type { SectionId } from './sections'
 import { SPAWNS } from './spawns'
 import type { SceneProps } from './types'
 
@@ -23,13 +24,19 @@ const ROOM = [
   '##############',
 ]
 
+// Puerta que lleva a la sala de una seccion: su color, su letrero y su destino.
+const toSection = (section: SectionId): DoorConfig => ({
+  ...SECTIONS[section],
+  target: { scene: section, spawn: SPAWNS[section].fromHub },
+})
+
 const DOORS: Record<string, DoorConfig> = {
-  p: { color: SECTION_COLORS.profile, target: { scene: 'profile', spawn: SPAWNS.profile.fromHub } },
-  e: { color: SECTION_COLORS.studies, target: { scene: 'studies', spawn: SPAWNS.studies.fromHub } },
-  x: { color: SECTION_COLORS.experience, target: { scene: 'experience', spawn: SPAWNS.experience.fromHub } },
-  h: { color: SECTION_COLORS.skills, target: { scene: 'skills', spawn: SPAWNS.skills.fromHub } },
-  r: { color: SECTION_COLORS.projects, target: { scene: 'projects', spawn: SPAWNS.projects.fromHub } },
-  c: { color: SECTION_COLORS.contact, target: { scene: 'contact', spawn: SPAWNS.contact.fromHub } },
+  p: toSection('profile'),
+  e: toSection('studies'),
+  x: toSection('experience'),
+  h: toSection('skills'),
+  r: toSection('projects'),
+  c: toSection('contact'),
 }
 
 export function HubScene({ onNavigate }: SceneProps) {

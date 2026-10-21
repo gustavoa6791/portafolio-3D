@@ -1,4 +1,6 @@
 import type { SceneTarget } from '../types'
+import { SECTIONS } from '../sections'
+import type { SectionId } from '../sections'
 import { SPAWNS } from '../spawns'
 import { ROOM_COLS, ROOM_ROWS } from './constants'
 import type { DoorConfig } from './Door'
@@ -29,8 +31,8 @@ export function singleExitMap(side: ExitSide, index: number): string[] {
   return grid.map((row) => row.join(''))
 }
 
-// Puerta `b` de regreso al Hub, con el color de la seccion.
-export function exitToHub(color: string, from: keyof typeof SPAWNS.hub): Record<string, DoorConfig> {
-  const target: SceneTarget = { scene: 'hub', spawn: SPAWNS.hub[from] }
-  return { b: { color, target } }
+// Puerta `b` de regreso al Hub: lleva el color de la seccion y dice HUB.
+export function exitToHub(section: SectionId): Record<string, DoorConfig> {
+  const target: SceneTarget = { scene: 'hub', spawn: SPAWNS.hub.from[section] }
+  return { b: { color: SECTIONS[section].color, label: 'HUB', target } }
 }
