@@ -1,8 +1,9 @@
-import { Suspense, useCallback, useState } from 'react'
+import { Suspense, useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
 import { RogueHooded } from './characters'
+import { DetailModal, interaction, useDetailModal } from './interaction'
 import { LoadingScreen, OnReady } from './loading'
 import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ControllableCharacter } from './player'
@@ -14,6 +15,10 @@ function App() {
   const Scene = SCENES[scene]
   const [ready, setReady] = useState(false)
   const markReady = useCallback(() => setReady(true), [])
+  const modal = useDetailModal()
+
+  // Al cambiar de sala se cierra cualquier detalle abierto.
+  useEffect(() => interaction.close(), [scene])
 
   return (
     <>
@@ -28,7 +33,7 @@ function App() {
               position={spawn}
               facing={facing}
               speed={10}
-              disabled={fading}
+              disabled={fading || modal !== null}
               cameraBounds={ROOM_CAMERA_BOUNDS}
             >
               <RogueHooded />
@@ -37,6 +42,7 @@ function App() {
           <OnReady onReady={markReady} />
         </Suspense>
       </Canvas>
+      <DetailModal />
       <LoadingScreen ready={ready} />
       <SceneFade active={fading} durationMs={FADE_MS} />
     </>

@@ -1,0 +1,32 @@
+import type { ItemName } from '../models'
+import { Interactable } from './Interactable'
+import { Pedestal } from './Pedestal'
+import { PEDESTAL_SIZE } from './pedestalSize'
+import type { ModalContent } from './store'
+
+export type PedestalEntry = {
+  id: string
+  item: ItemName
+  tooltip: { title: string; subtitle?: string }
+  modal: ModalContent
+}
+
+// Fila de peanas interactivas, centrada en x = 0 y a lo largo de z. Una por
+// entrada: Estudios, Experiencia... (agregar una entrada reacomoda la fila).
+export function PedestalRow({ entries, z = -6, spacing = 8 }: { entries: PedestalEntry[]; z?: number; spacing?: number }) {
+  return (
+    <>
+      {entries.map((entry, i) => (
+        <Interactable
+          key={entry.id}
+          position={[(i - (entries.length - 1) / 2) * spacing, 0, z]}
+          solid={PEDESTAL_SIZE}
+          tooltip={entry.tooltip}
+          modal={entry.modal}
+        >
+          <Pedestal item={entry.item} label={entry.tooltip.title} />
+        </Interactable>
+      ))}
+    </>
+  )
+}

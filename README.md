@@ -29,7 +29,7 @@ npm run lint
 | `navigation/` | Cambio de escena con fundido |
 | `player/` | Personaje controlable y cámara de seguimiento |
 | `characters/` | Modelos y animaciones |
-| `props/` | Pisos |
+| `models/` | Registro de modelos 3D (paredes, pisos) y el componente `Model` |
 | `input/` | Teclado |
 
 ## Agregar una sala

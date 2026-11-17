@@ -24,7 +24,7 @@ const bottomSpawn = (col: number): Vec3 => [(col + 0.5) * 2 - 14, 0.2, 10.75]
 
 // Fila de la puerta de las salas laterales. Se usa tanto pa dibujar el mapa
 // como pa calcular el spawn, asi no se pueden desfasar.
-export const SIDE_DOOR_ROWS = { experience: 7, skills: 7, projects: 6, contact: 6 }
+export const SIDE_DOOR_ROWS = { skills: 7, projects: 6, contact: 6 }
 
 // Aparece 1.25 dentro de la puerta de la pared derecha o izquierda, en su fila.
 const sideSpawn = (side: 'left' | 'right', row: number): Vec3 => [
@@ -38,17 +38,18 @@ export const SPAWNS = {
     start: [0, 0.2, 9.5],
     // Al volver de cada sala: delante de su puerta (ver el mapa en HubScene.tsx).
     from: {
-      profile: [-7, 0.2, -9.75],
-      studies: [7, 0.2, -9.75],
-      experience: [-11.75, 0.2, -3],
-      skills: [11.75, 0.2, -3],
-      projects: [-11.75, 0.2, 5],
-      contact: [11.75, 0.2, 5],
+      profile: [-6, 0.2, -9.75],
+      studies: [6, 0.2, -9.75],
+      experience: [-11.75, 0.2, -4],
+      skills: [11.75, 0.2, -4],
+      projects: [-11.75, 0.2, 4],
+      contact: [11.75, 0.2, 4],
     } satisfies Record<SectionId, Vec3>,
   },
   profile: { fromHub: bottomSpawn(BOTTOM_DOOR_COLS.profile) },
   studies: { fromHub: bottomSpawn(BOTTOM_DOOR_COLS.studies) },
-  experience: { fromHub: sideSpawn('right', SIDE_DOOR_ROWS.experience) },
+  // Sala con paredes de modelo: su puerta cae en el centro de un modulo (z = 4).
+  experience: { fromHub: [11.75, 0.2, 4] },
   skills: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.skills) },
   projects: { fromHub: sideSpawn('right', SIDE_DOOR_ROWS.projects) },
   contact: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.contact) },

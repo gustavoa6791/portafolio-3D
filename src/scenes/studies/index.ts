@@ -1,0 +1,1 @@
+export { StudiesScene } from './StudiesScene'
