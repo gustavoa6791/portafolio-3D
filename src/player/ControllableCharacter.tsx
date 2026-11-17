@@ -6,6 +6,7 @@ import type { ReactElement } from 'react'
 import type { Group } from 'three'
 import { useKeyPress } from '../input'
 import type { Vec3 } from '../types'
+import { BlobShadow } from './BlobShadow'
 import { useFollowCamera } from './useFollowCamera'
 import { useMovementInput } from './useMovementInput'
 import type { CameraBounds } from './useFollowCamera'
@@ -75,6 +76,7 @@ export function ControllableCharacter({
         position={[0, CAPSULE_HALF_HEIGHT + CAPSULE_RADIUS, 0]}
         friction={0}
       />
+      <BlobShadow />
       <group ref={group} rotation-y={facing}>
         {Children.map(children, (child) =>
           isValidElement(child)
