@@ -2,6 +2,7 @@ import { Billboard, Text } from '@react-three/drei'
 import { Interactable, PedestalRow } from '../../interaction'
 import { Model, decor, items } from '../../models'
 import { DecorLayer, ModelRoom } from '../room'
+import { FLOOR_TOP } from '../room/shared/constants'
 import { exitToHub } from '../room/primitive/presets'
 import type { SceneProps } from '../types'
 import { CONTACT_ENTRIES, MESSAGE_MODAL } from './content'
@@ -31,6 +32,18 @@ export function ContactScene({ onNavigate }: SceneProps) {
             Escríbeme
           </Text>
         </Billboard>
+      </Interactable>
+
+      {/* Buzon propio (modelado en Blender): tambien abre el formulario. Va
+          girado pa que se vea el sobre pintado en su costado. */}
+      <Interactable
+        position={[-6, 0, 2]}
+        solid={[1.3, 2.8, 1.3]}
+        tooltipHeight={4.4}
+        tooltip={{ title: 'Buzón', subtitle: 'Déjame un mensaje' }}
+        modal={MESSAGE_MODAL}
+      >
+        <Model src={decor.buzon} position={[0, FLOOR_TOP, 0]} rotation={[0, 0.5, 0]} scale={1.45} />
       </Interactable>
 
       <DecorLayer items={CONTACT_DECOR} />

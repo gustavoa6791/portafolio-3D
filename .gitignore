@@ -25,3 +25,6 @@ dist-ssr
 
 # notas
 docs
+
+# Copias de respaldo de Blender
+*.blend1

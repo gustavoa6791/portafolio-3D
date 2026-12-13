@@ -55,6 +55,7 @@ export const decorSizes: Record<DecorName, { size: [number, number, number]; cen
   barrier: { size: [4, 1.1, 0.5], center: [0.0, 0.55, 0.0], bottom: 0 },
   barrierColumHalf: { size: [2.35, 1.4, 0.7], center: [0.825, 0.7, 0.0], bottom: 0 },
   barrierColumn: { size: [4, 1.4, 0.7], center: [0.0, 0.7, 0.0], bottom: 0 },
+  buzon: { size: [1.19, 2.225, 1.0], center: [0.0, 1.113, 0.0], bottom: 0 },
   barrierCorner: { size: [2.395, 1.4, 2.395], center: [-0.803, 0.7, 0.803], bottom: 0 },
   barrierHalf: { size: [2, 1.1, 0.5], center: [1.0, 0.55, -0.0], bottom: 0 },
   bedDecorated: { size: [2.606, 1.701, 3.057], center: [0.553, 0.85, -0.029], bottom: 0 },

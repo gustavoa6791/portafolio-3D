@@ -52,6 +52,8 @@ import barrelSmallStack from '../assets/Decor/barrel_small_stack.glb'
 import barrier from '../assets/Decor/barrier.glb'
 import barrierColumHalf from '../assets/Decor/barrier_colum_half.glb'
 import barrierColumn from '../assets/Decor/barrier_column.glb'
+// Modelo propio, hecho en Blender (fuente en blender/buzon.blend).
+import buzon from '../assets/Decor/buzon.glb'
 import barrierCorner from '../assets/Decor/barrier_corner.glb'
 import barrierHalf from '../assets/Decor/barrier_half.glb'
 import bedDecorated from '../assets/Decor/bed_decorated.glb'
@@ -199,6 +201,7 @@ export const decor = {
   barrier,
   barrierColumHalf,
   barrierColumn,
+  buzon,
   barrierCorner,
   barrierHalf,
   bedDecorated,
