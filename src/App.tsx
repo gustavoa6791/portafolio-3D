@@ -4,6 +4,7 @@ import { Environment } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
 import { RogueHooded } from './characters'
 import { DetailModal, interaction, useDetailModal } from './interaction'
+import { SunLight } from './lighting/SunLight'
 import { LoadingScreen, OnReady } from './loading'
 import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ControllableCharacter } from './player'
@@ -22,17 +23,17 @@ function App() {
 
   return (
     <>
-      <Canvas camera={{ position: [0, 9, 10], fov: 50 }}>
+      <Canvas shadows="percentage" dpr={[1, 1.5]} camera={{ position: [0, 9, 10], fov: 50 }}>
         <Suspense fallback={null}>
-          <ambientLight intensity={0.6} />
-          <directionalLight position={[5, 5, 5]} intensity={1} />
-          <Environment preset="forest" />
+          <ambientLight intensity={0.35} />
+          <SunLight />
+          <Environment preset="forest" environmentIntensity={0.6} />
           <Physics key={scene}>{/* key={scene}: recrear escena descarta elementos de la anterior */}
             <Scene onNavigate={navigate} />
             <ControllableCharacter
               position={spawn}
               facing={facing}
-              speed={10}
+              speed={7}
               disabled={fading || modal !== null}
               cameraBounds={ROOM_CAMERA_BOUNDS}
             >

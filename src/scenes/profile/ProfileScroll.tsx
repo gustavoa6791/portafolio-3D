@@ -26,15 +26,15 @@ export function ProfileScroll({ position }: { position: Vec3 }) {
       {/* Postes con su base */}
       {[-1, 1].map((side) => (
         <group key={side} position={[side * POST_X, 0, 0]}>
-          <mesh position={[0, POST_HEIGHT / 2, 0]}>
+          <mesh castShadow receiveShadow position={[0, POST_HEIGHT / 2, 0]}>
             <cylinderGeometry args={[0.13 * SCALE, 0.15 * SCALE, POST_HEIGHT, 12]} />
             <meshStandardMaterial color={WOOD} roughness={0.9} />
           </mesh>
-          <mesh position={[0, 0.1 * SCALE, 0]}>
+          <mesh castShadow receiveShadow position={[0, 0.1 * SCALE, 0]}>
             <boxGeometry args={[0.7 * SCALE, 0.2 * SCALE, 0.7 * SCALE]} />
             <meshStandardMaterial color="#5e3f24" roughness={0.9} />
           </mesh>
-          <mesh position={[0, POST_HEIGHT + 0.08 * SCALE, 0]}>
+          <mesh castShadow receiveShadow position={[0, POST_HEIGHT + 0.08 * SCALE, 0]}>
             <sphereGeometry args={[0.2 * SCALE, 16, 16]} />
             <meshStandardMaterial color={EDGE} roughness={0.8} />
           </mesh>
@@ -43,11 +43,11 @@ export function ProfileScroll({ position }: { position: Vec3 }) {
 
       {/* Papel, varas y texto, inclinados juntos alrededor de su centro */}
       <group position={[0, BOTTOM + HEIGHT / 2, 0]} rotation={[TILT, 0, 0]}>
-        <mesh>
+        <mesh castShadow>
           <planeGeometry args={[WIDTH + 0.16 * SCALE, HEIGHT + 0.16 * SCALE]} />
           <meshStandardMaterial color={EDGE} roughness={1} />
         </mesh>
-        <mesh position={[0, 0, 0.01]}>
+        <mesh castShadow receiveShadow position={[0, 0, 0.01]}>
           <planeGeometry args={[WIDTH, HEIGHT]} />
           <meshStandardMaterial color={PAPER} roughness={1} />
         </mesh>

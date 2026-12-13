@@ -18,7 +18,7 @@ npm run build    # compilar a dist/
 npm run lint
 ```
 
-**Controles:** flechas para moverse, `S` para saltar.
+**Controles:** flechas para moverse, `S` para saltar, `H` para ver los helpers de luz y sombras.
 
 ## Estructura (`src/`)
 

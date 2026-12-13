@@ -7,7 +7,7 @@ type BoxProps = { position: Vec3; size: Vec3; color: string }
 
 export function Box({ position, size, color }: BoxProps) {
   return (
-    <mesh position={position}>
+    <mesh position={position} castShadow receiveShadow>
       <boxGeometry args={size} />
       <meshStandardMaterial color={color} />
     </mesh>

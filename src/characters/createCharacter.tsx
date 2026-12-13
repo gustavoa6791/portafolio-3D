@@ -1,5 +1,7 @@
 import type { ComponentType, JSX } from 'react'
 import { useGLTF } from '@react-three/drei'
+import { useLayoutEffect } from 'react'
+import { enableShadows } from '../lighting/enableShadows'
 import { useCharacter } from './useCharacter'
 
 export type CharacterProps = JSX.IntrinsicElements['group'] & {
@@ -30,6 +32,10 @@ export function createCharacter({ Mesh, animationUrls }: CharacterConfig) {
       moving ? 'Walking_A' : 'Idle_A',
       jumpTrigger ? { clip: JUMP_CLIP, id: jumpTrigger, verticalArc: JUMP_ARC } : null,
     )
+
+    useLayoutEffect(() => {
+      if (group.current) enableShadows(group.current, { receive: false })
+    }, [group])
 
     return (
       <group ref={group} {...props}>

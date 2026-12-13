@@ -6,11 +6,11 @@ import { PEDESTAL_SIZE } from './pedestalSize'
 export function PedestalBase() {
   return (
     <>
-      <mesh position={[0, PEDESTAL_SIZE[1] / 2, 0]}>
+      <mesh castShadow receiveShadow position={[0, PEDESTAL_SIZE[1] / 2, 0]}>
         <boxGeometry args={PEDESTAL_SIZE} />
         <meshStandardMaterial color="#8a8f99" />
       </mesh>
-      <mesh position={[0, PEDESTAL_SIZE[1] + 0.05, 0]}>
+      <mesh castShadow receiveShadow position={[0, PEDESTAL_SIZE[1] + 0.05, 0]}>
         <boxGeometry args={[PEDESTAL_SIZE[0] + 0.2, 0.1, PEDESTAL_SIZE[2] + 0.2]} />
         <meshStandardMaterial color="#6f7480" />
       </mesh>

@@ -53,7 +53,7 @@ export function RoomFloor({ map, skipRimCols = [] }: { map: string; skipRimCols?
       </RigidBody>
       {placements.map(({ model, x, z, rotY }) => (
         // compileFloorGrid mide desde la esquina de la sala; la sala esta centrada en el origen.
-        <Model key={`${x}-${z}`} src={floors[model]} position={[x - HALF_W, 0, z - HALF_D]} rotation={[0, rotY, 0]} />
+        <Model key={`${x}-${z}`} src={floors[model]} casts={false} position={[x - HALF_W, 0, z - HALF_D]} rotation={[0, rotY, 0]} />
       ))}
       {/* Agua bajo cada rejilla del piso (ver models/floorWater.ts). */}
       {placements

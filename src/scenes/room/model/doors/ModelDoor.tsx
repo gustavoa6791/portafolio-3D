@@ -1,9 +1,10 @@
 import { useGLTF } from '@react-three/drei'
 import { useFrame } from '@react-three/fiber'
 import { RigidBody } from '@react-three/rapier'
-import { useMemo, useRef } from 'react'
+import { useLayoutEffect, useMemo, useRef } from 'react'
 import { MathUtils } from 'three'
 import type { Object3D } from 'three'
+import { enableShadows } from '../../../../lighting/enableShadows'
 import { walls } from '../../../../models'
 import type { NavigateHandler } from '../../../types'
 import { Blocker } from '../../shared/primitives'
@@ -31,6 +32,8 @@ export function ModelDoor({ side, at, label, target, onNavigate }: ModelDoorProp
   const leaf = useMemo<Object3D | undefined>(() => clone.getObjectByName(LEAF_NAME), [clone])
   const nearby = useRef(0)
   const geometry = useMemo(() => computeModelDoorGeometry(side, at), [side, at])
+
+  useLayoutEffect(() => enableShadows(clone), [clone])
 
   useFrame((_, delta) => {
     if (!leaf) return
