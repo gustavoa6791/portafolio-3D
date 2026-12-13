@@ -1,4 +1,5 @@
 import { AudioListener } from 'three'
+import { isTyping } from '../input/isTyping'
 
 const VOLUME = 0.8
 
@@ -16,7 +17,7 @@ const unlock = () => {
 window.addEventListener('pointerdown', unlock)
 window.addEventListener('keydown', (e) => {
   unlock()
-  if (e.code !== 'KeyM' || e.repeat) return
+  if (e.code !== 'KeyM' || e.repeat || isTyping(e)) return
   muted = !muted
   listener.setMasterVolume(muted ? 0 : VOLUME)
 })

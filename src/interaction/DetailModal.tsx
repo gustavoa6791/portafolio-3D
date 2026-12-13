@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { ContactForm } from './ContactForm'
 import { interaction, useDetailModal } from './store'
 import './interaction.css'
 
@@ -48,12 +49,14 @@ export function DetailModal() {
         {content.links && (
           <div className="modal-links">
             {content.links.map((link) => (
-              <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-                {link.label} ↗
+              // Solo las paginas web abren pestaña aparte (mailto y descarga no).
+              <a key={link.href} href={link.href} download={link.download} target={link.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                {link.label} {link.download ? '↓' : '↗'}
               </a>
             ))}
           </div>
         )}
+        {content.form && <ContactForm to={content.form.to} />}
       </div>
     </div>
   )

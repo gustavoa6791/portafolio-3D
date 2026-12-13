@@ -8,6 +8,7 @@ const PALETTES = {
   silver: ['#ffffff', '#9aa6b8', '#2b3140'],
   emerald: ['#d8ffe6', '#22a860', '#06351f'],
   ruby: ['#ffd9e0', '#c8264a', '#3f0414'],
+  sapphire: ['#dbe9ff', '#2866c8', '#06193f'],
 } as const
 
 export type MatcapName = keyof typeof PALETTES

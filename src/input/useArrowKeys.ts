@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isTyping } from './isTyping'
 
 export type ArrowKeyState = {
   forward: boolean
@@ -25,7 +26,8 @@ export function useArrowKeys() {
   useEffect(() => {
     const handleKey = (pressed: boolean) => (e: KeyboardEvent) => {
       const key = KEY_MAP[e.key]
-      if (!key) return
+      // Al escribir, la flecha mueve el cursor; soltarla si libera al personaje.
+      if (!key || (pressed && isTyping(e))) return
       e.preventDefault()
       keys.current[key] = pressed
     }

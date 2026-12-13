@@ -6,7 +6,8 @@ import type { ModalContent } from './store'
 
 export type PedestalEntry = {
   id: string
-  item: ItemName
+  item?: ItemName
+  symbol?: string
   matcap?: MatcapName
   tooltip: { title: string; subtitle?: string }
   modal: ModalContent
@@ -27,7 +28,7 @@ export function PedestalRow({ entries, z = -6, spacing = 8, y = 0 }: PedestalRow
           tooltip={entry.tooltip}
           modal={entry.modal}
         >
-          <Pedestal item={entry.item} matcap={entry.matcap} label={entry.tooltip.title} />
+          <Pedestal item={entry.item} symbol={entry.symbol} matcap={entry.matcap} label={entry.tooltip.title} />
         </Interactable>
       ))}
     </>

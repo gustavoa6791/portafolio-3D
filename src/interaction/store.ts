@@ -9,7 +9,9 @@ export type ModalContent = {
   // Lista de puntos (logros, responsabilidades).
   bullets?: string[]
   tags?: string[]
-  links?: { label: string; href: string }[]
+  links?: { label: string; href: string; download?: string }[]
+  // Formulario de contacto (ver ContactForm.tsx): `to` es el destinatario.
+  form?: { to: string }
 }
 
 // Almacen fuera de React: lo leen el DOM (DetailModal, App) y la escena 3D

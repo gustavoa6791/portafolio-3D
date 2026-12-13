@@ -22,17 +22,6 @@ export const BOTTOM_DOOR_COLS = { profile: 7, studies: 6 }
 // Aparece 1.25 antes del negro de la puerta de abajo, en su columna.
 const bottomSpawn = (col: number): Vec3 => [(col + 0.5) * 2 - 14, 0.2, 10.75]
 
-// Fila de la puerta de las salas laterales. Se usa tanto pa dibujar el mapa
-// como pa calcular el spawn, asi no se pueden desfasar.
-export const SIDE_DOOR_ROWS = { contact: 6 }
-
-// Aparece 1.25 dentro de la puerta de la pared derecha o izquierda, en su fila.
-const sideSpawn = (side: 'left' | 'right', row: number): Vec3 => [
-  side === 'right' ? 11.75 : -11.75,
-  0.2,
-  (row + 0.5) * 2 - 12,
-]
-
 export const SPAWNS = {
   hub: {
     start: [0, 0.2, 9.5],
@@ -53,5 +42,5 @@ export const SPAWNS = {
   // Igual que Experiencia, pero entrando por la izquierda.
   skills: { fromHub: [-11.75, 0.2, 4] },
   projects: { fromHub: [11.75, 0.2, 4] },
-  contact: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.contact) },
+  contact: { fromHub: [-11.75, 0.2, 4] },
 } satisfies Record<SceneId, Record<string, Vec3 | Record<string, Vec3>>>
