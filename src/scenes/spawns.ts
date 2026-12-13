@@ -24,7 +24,7 @@ const bottomSpawn = (col: number): Vec3 => [(col + 0.5) * 2 - 14, 0.2, 10.75]
 
 // Fila de la puerta de las salas laterales. Se usa tanto pa dibujar el mapa
 // como pa calcular el spawn, asi no se pueden desfasar.
-export const SIDE_DOOR_ROWS = { projects: 6, contact: 6 }
+export const SIDE_DOOR_ROWS = { contact: 6 }
 
 // Aparece 1.25 dentro de la puerta de la pared derecha o izquierda, en su fila.
 const sideSpawn = (side: 'left' | 'right', row: number): Vec3 => [
@@ -52,6 +52,6 @@ export const SPAWNS = {
   experience: { fromHub: [11.75, 0.2, 4] },
   // Igual que Experiencia, pero entrando por la izquierda.
   skills: { fromHub: [-11.75, 0.2, 4] },
-  projects: { fromHub: sideSpawn('right', SIDE_DOOR_ROWS.projects) },
+  projects: { fromHub: [11.75, 0.2, 4] },
   contact: { fromHub: sideSpawn('left', SIDE_DOOR_ROWS.contact) },
 } satisfies Record<SceneId, Record<string, Vec3 | Record<string, Vec3>>>

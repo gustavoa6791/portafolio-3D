@@ -9,6 +9,7 @@ import { useFootsteps } from '../audio/useFootsteps'
 import { useKeyPress } from '../input'
 import type { Vec3 } from '../types'
 import { useFollowCamera } from './useFollowCamera'
+import { useGroundSnap } from './useGroundSnap'
 import { useMovementInput } from './useMovementInput'
 import type { CameraBounds } from './useFollowCamera'
 
@@ -48,6 +49,7 @@ export function ControllableCharacter({
   const isMovingRef = useRef(false)
   const [isMoving, setIsMoving] = useState(false)
   useFootsteps(isMoving)
+  const groundSnap = useGroundSnap()
 
   useFrame(() => {
     const rigidBody = body.current
@@ -59,14 +61,10 @@ export function ControllableCharacter({
       setIsMoving(moving)
     }
 
-    const { y: velocityY } = rigidBody.linvel()
-
-    if (moving) {
-      rigidBody.setLinvel({ x: x * speed, y: velocityY, z: z * speed }, true)
-      group.current.rotation.y = Math.atan2(x, z)
-    } else {
-      rigidBody.setLinvel({ x: 0, y: velocityY, z: 0 }, true)
-    }
+    const vx = x * speed
+    const vz = z * speed
+    rigidBody.setLinvel({ x: vx, y: groundSnap(rigidBody, vx, vz), z: vz }, true)
+    if (moving) group.current.rotation.y = Math.atan2(x, z)
   })
 
   useFollowCamera(group, cameraBounds)

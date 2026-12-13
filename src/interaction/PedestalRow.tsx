@@ -14,13 +14,15 @@ export type PedestalEntry = {
 
 // Fila de peanas interactivas, centrada en x = 0 y a lo largo de z. Una por
 // entrada: Estudios, Experiencia... (agregar una entrada reacomoda la fila).
-export function PedestalRow({ entries, z = -6, spacing = 8 }: { entries: PedestalEntry[]; z?: number; spacing?: number }) {
+type PedestalRowProps = { entries: PedestalEntry[]; z?: number; spacing?: number; y?: number }
+
+export function PedestalRow({ entries, z = -6, spacing = 8, y = 0 }: PedestalRowProps) {
   return (
     <>
       {entries.map((entry, i) => (
         <Interactable
           key={entry.id}
-          position={[(i - (entries.length - 1) / 2) * spacing, 0, z]}
+          position={[(i - (entries.length - 1) / 2) * spacing, y, z]}
           solid={PEDESTAL_SIZE}
           tooltip={entry.tooltip}
           modal={entry.modal}
