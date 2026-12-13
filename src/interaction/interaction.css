@@ -64,6 +64,10 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
+.modal-wide {
+  width: min(760px, 100%);
+}
+
 .modal-close {
   position: absolute;
   top: 12px;
