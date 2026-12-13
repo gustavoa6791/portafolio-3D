@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import { AdditiveBlending, DoubleSide } from 'three'
 import type { Group } from 'three'
 import { Model, itemDisplay, items } from '../models'
-import type { ItemName } from '../models'
+import type { ItemName, MatcapName } from '../models'
 import { PedestalBase } from './PedestalBase'
 import { PEDESTAL_SIZE } from './pedestalSize'
 
@@ -15,7 +15,7 @@ const GLOW = '#ffe9a8'
 // Peana de piedra con un objeto que flota y gira despacio encima. El objeto se
 // destaca pa que no se pierda entre la decoracion: chispas, un haz de luz
 // dorado, una luz propia y, si hay `label`, su titulo flotando siempre visible.
-export function Pedestal({ item, label }: { item: ItemName; label?: string }) {
+export function Pedestal({ item, label, matcap }: { item: ItemName; label?: string; matcap?: MatcapName }) {
   const { scale, centerY, height } = itemDisplay[item]
   const itemHeight = height * scale
   const centerHeight = PEDESTAL_TOP + CLEARANCE + itemHeight / 2
@@ -40,7 +40,7 @@ export function Pedestal({ item, label }: { item: ItemName; label?: string }) {
       <pointLight position={[0, centerHeight + 0.6, 0]} color="#ffd98a" intensity={9} distance={7} decay={2} />
 
       <group ref={floating} position={[0, centerHeight, 0]}>
-        <Model src={items[item]} scale={scale} position={[0, -centerY * scale, 0]} />
+        <Model src={items[item]} matcap={matcap} scale={scale} position={[0, -centerY * scale, 0]} />
       </group>
 
       {label && (

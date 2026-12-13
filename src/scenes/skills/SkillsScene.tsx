@@ -1,12 +1,30 @@
-import { PrimitiveRoom } from '../room'
-import { exitToHub, singleExitMap } from '../room/primitive/presets'
-import { SIDE_DOOR_ROWS } from '../spawns'
+import { PedestalRow } from '../../interaction'
+import type { PedestalEntry } from '../../interaction'
+import { DecorLayer, ModelRoom } from '../room'
+import { exitToHub } from '../room/primitive/presets'
 import type { SceneProps } from '../types'
+import { SKILLS } from './content'
+import { SKILLS_DECOR } from './decor'
+import { SKILLS_FLOOR } from './floor'
+import { SKILLS_WALLS } from './walls'
 
-// Sala Habilidades
-const MAP = singleExitMap('left', SIDE_DOOR_ROWS.skills)
 const DOORS = exitToHub('skills')
+const PEDESTAL_Z = -4.5
+const SPACING = 6.5
+
+const ENTRIES: PedestalEntry[] = SKILLS.map((s) => ({
+  id: s.category,
+  item: s.item,
+  matcap: s.matcap,
+  tooltip: { title: s.category, subtitle: s.skills.join(' · ') },
+  modal: { title: s.category, body: s.note, tags: s.skills },
+}))
 
 export function SkillsScene({ onNavigate }: SceneProps) {
-  return <PrimitiveRoom map={MAP} doors={DOORS} onNavigate={onNavigate} />
+  return (
+    <ModelRoom floor={SKILLS_FLOOR} walls={SKILLS_WALLS} doors={DOORS} onNavigate={onNavigate}>
+      <PedestalRow entries={ENTRIES} z={PEDESTAL_Z} spacing={SPACING} />
+      <DecorLayer items={SKILLS_DECOR} />
+    </ModelRoom>
+  )
 }
