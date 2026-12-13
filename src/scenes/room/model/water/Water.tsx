@@ -1,31 +1,39 @@
 import { useFrame } from '@react-three/fiber'
-import { useRef } from 'react'
-import type { MeshStandardMaterial } from 'three'
+import { Color, ShaderMaterial } from 'three'
 import type { Vec3 } from '../../../../types'
+import { waterFragment, waterVertex } from './shaders'
 
-// Agua: un plano translucido al nivel `position.y`, de `size` = [ancho en x,
-// fondo en z]. Se ve a traves de las rejillas de los pisos (ver
-// experience/floor.ts). El brillo late despacio pa que no se sienta muerta.
+// Un solo material pa todas las piezas de agua: el shader se compila una vez.
+const waterMaterial = new ShaderMaterial({
+  vertexShader: waterVertex,
+  fragmentShader: waterFragment,
+  transparent: true,
+  uniforms: {
+    uTime: { value: 0 },
+    uAmplitude: { value: 0.09 },
+    uDeep: { value: new Color('#0f5c73') },
+    uShallow: { value: new Color('#2fb5c2') },
+    uFoam: { value: new Color('#c8fbff') },
+    uOpacity: { value: 0.88 },
+  },
+})
+
+// Vertices por unidad de mundo
+const SEGMENTS_PER_UNIT = 6
+
+// Agua animada con GLSL (shaders.ts): un plano al nivel `position.y`, de
+// `size` = [ancho en x, fondo en z]. Se ve a traves de las rejillas de los
+// pisos (ver experience/floor.ts).
 export function Water({ position, size }: { position: Vec3; size: [number, number] }) {
-  const material = useRef<MeshStandardMaterial>(null)
-
   useFrame(({ clock }) => {
-    if (material.current) material.current.emissiveIntensity = 0.35 + Math.sin(clock.elapsedTime * 1.4) * 0.12
+    waterMaterial.uniforms.uTime.value = clock.elapsedTime
   })
 
+  const [width, depth] = size
+
   return (
-    <mesh position={position} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={size} />
-      <meshStandardMaterial
-        ref={material}
-        color="#2fb5c2"
-        emissive="#1f8fa0"
-        emissiveIntensity={0.35}
-        transparent
-        opacity={0.82}
-        roughness={0.15}
-        metalness={0.1}
-      />
+    <mesh position={position} rotation={[-Math.PI / 2, 0, 0]} material={waterMaterial}>
+      <planeGeometry args={[width, depth, width * SEGMENTS_PER_UNIT, depth * SEGMENTS_PER_UNIT]} />
     </mesh>
   )
 }
