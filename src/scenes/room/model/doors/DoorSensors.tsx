@@ -2,6 +2,7 @@ import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import type { NavigateHandler, SceneTarget } from '../../../types'
 import { Blocker } from '../../shared/primitives'
 import type { computeModelDoorGeometry } from './geometry'
+import { isPlayer } from '../../../../player/isPlayer'
 
 type Geometry = ReturnType<typeof computeModelDoorGeometry>
 
@@ -29,15 +30,15 @@ export function DoorSensors({ geometry, target, onNavigate, onApproach }: DoorSe
         sensor
         args={geometry.openZone.halfSize}
         position={geometry.openZone.position}
-        onIntersectionEnter={() => onApproach(1)}
-        onIntersectionExit={() => onApproach(-1)}
+        onIntersectionEnter={(e) => isPlayer(e) && onApproach(1)}
+        onIntersectionExit={(e) => isPlayer(e) && onApproach(-1)}
       />
       {target && (
         <CuboidCollider
           sensor
           args={[g.sensorSize[0] / 2, g.sensorSize[1] / 2, g.sensorSize[2] / 2]}
           position={g.sensorPosition}
-          onIntersectionEnter={() => onNavigate(target, g.facing)}
+          onIntersectionEnter={(e) => isPlayer(e) && onNavigate(target, g.facing)}
         />
       )}
     </RigidBody>

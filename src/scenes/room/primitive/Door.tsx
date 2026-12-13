@@ -7,6 +7,7 @@ import { computeDoorGeometry } from '../shared/doorGeometry'
 import type { Outward } from '../shared/grid'
 import { Blocker, Box, Floor, Shadow } from '../shared/primitives'
 import type { DoorConfig } from '../shared/types'
+import { isPlayer } from '../../../player/isPlayer'
 
 export type { DoorConfig }
 
@@ -73,7 +74,7 @@ export function Door({ x, z, out, color, label, target, onNavigate }: DoorProps)
             sensor
             args={[g.sensorSize[0] / 2, g.sensorSize[1] / 2, g.sensorSize[2] / 2]}
             position={g.sensorPosition}
-            onIntersectionEnter={() => onNavigate(target, g.facing)}
+            onIntersectionEnter={(e) => isPlayer(e) && onNavigate(target, g.facing)}
           />
         )}
       </RigidBody>

@@ -6,6 +6,7 @@ import type { Vec3 } from '../types'
 import { interaction } from './store'
 import type { ModalContent } from './store'
 import './interaction.css'
+import { isPlayer } from '../player/isPlayer'
 
 type InteractableProps = {
   position: Vec3
@@ -61,8 +62,8 @@ export function Interactable({
         sensor
         args={[radius, 2, radius]}
         position={[0, 1.5, 0]}
-        onIntersectionEnter={() => setNear(true)}
-        onIntersectionExit={() => setNear(false)}
+        onIntersectionEnter={(e) => isPlayer(e) && setNear(true)}
+        onIntersectionExit={(e) => isPlayer(e) && setNear(false)}
       />
       <group
         onPointerOver={(e) => {

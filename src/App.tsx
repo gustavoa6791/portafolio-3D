@@ -7,6 +7,7 @@ import { DetailModal, interaction, useDetailModal } from './interaction'
 import { SunLight } from './lighting/SunLight'
 import { LoadingScreen, OnReady } from './loading'
 import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
+import { ResetButton } from './physics/ResetButton'
 import { ControllableCharacter } from './player'
 import { ROOM_CAMERA_BOUNDS, SCENES } from './scenes'
 import './App.css'
@@ -43,6 +44,7 @@ function App() {
           <OnReady onReady={markReady} />
         </Suspense>
       </Canvas>
+      <ResetButton />
       <DetailModal />
       <LoadingScreen ready={ready} />
       <SceneFade active={fading} durationMs={FADE_MS} />

@@ -8,6 +8,14 @@ import { HUB_FLOOR } from './floor'
 import { HubLights } from './HubLights'
 import { HubTitle } from './HubTitle'
 import { HUB_WALLS } from './walls'
+import { Pushables } from '../../physics/Pushables'
+import type { Pile } from '../../physics/Pushables'
+
+// Pilas sueltas al sur, a los lados del camino de entrada.
+const PILES: Pile[] = [
+  { kind: 'barrelSmall', x: -8.5, z: 6.8 },
+  { kind: 'boxSmall', x: 8.5, z: 6.8 },
+]
 
 const TSL_MODAL: ModalContent = {
   title: 'Laboratorio TSL',
@@ -24,6 +32,7 @@ export function HubScene({ onNavigate }: SceneProps) {
       <Interactable position={[9, 0, 0]} solid={PEDESTAL_SIZE} tooltip={{ title: 'Laboratorio TSL', subtitle: 'WebGPU en vivo' }} modal={TSL_MODAL}>
         <Pedestal symbol="TSL" matcap="sapphire" label="Laboratorio" />
       </Interactable>
+      <Pushables piles={PILES} />
       <DecorLayer items={HUB_DECOR} />
     </ModelRoom>
   )

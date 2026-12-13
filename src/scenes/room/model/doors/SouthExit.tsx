@@ -6,6 +6,7 @@ import { cellCenter } from '../../shared/grid'
 import { Blocker, Shadow } from '../../shared/primitives'
 import type { DoorConfig } from '../../shared/types'
 import { DoorLabel } from './DoorLabel'
+import { isPlayer } from '../../../../player/isPlayer'
 
 export type SouthExitConfig = DoorConfig & {
   // Columna del piso (celda de 2) de la fila sur donde esta la salida.
@@ -34,7 +35,7 @@ export function SouthExit({ col, label, target, onNavigate }: SouthExitConfig & 
             sensor
             args={[g.sensorSize[0] / 2, g.sensorSize[1] / 2, g.sensorSize[2] / 2]}
             position={g.sensorPosition}
-            onIntersectionEnter={() => onNavigate(target, g.facing)}
+            onIntersectionEnter={(e) => isPlayer(e) && onNavigate(target, g.facing)}
           />
         )}
       </RigidBody>

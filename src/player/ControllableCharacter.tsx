@@ -9,6 +9,7 @@ import { useFootsteps } from '../audio/useFootsteps'
 import { useKeyPress } from '../input'
 import type { Vec3 } from '../types'
 import { useFollowCamera } from './useFollowCamera'
+import { PLAYER_NAME } from './isPlayer'
 import { useGroundSnap } from './useGroundSnap'
 import { useMovementInput } from './useMovementInput'
 import type { CameraBounds } from './useFollowCamera'
@@ -70,7 +71,7 @@ export function ControllableCharacter({
   useFollowCamera(group, cameraBounds)
 
   return (
-    <RigidBody ref={body} colliders={false} lockRotations position={position}>
+    <RigidBody ref={body} name={PLAYER_NAME} colliders={false} lockRotations position={position}>
       <CapsuleCollider
         args={[CAPSULE_HALF_HEIGHT, CAPSULE_RADIUS]}
         position={[0, CAPSULE_HALF_HEIGHT + CAPSULE_RADIUS, 0]}

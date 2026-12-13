@@ -18,7 +18,7 @@ npm run build    # compilar a dist/
 npm run lint
 ```
 
-**Controles:** flechas para moverse, `S` para saltar, `E` o `Enter` para ver un detalle (o clic sobre el objeto), `H` para ver los helpers de luz y sombras, `M` para silenciar.
+**Controles:** flechas para moverse, `S` para saltar, `E` o `Enter` para ver un detalle (o clic sobre el objeto), `H` para ver los helpers de luz y sombras, `M` para silenciar, `R` para rearmar en el Hub las letras del nombre y las pilas de barriles y cajas.
 
 ## Estructura (`src/`)
 
