@@ -4,6 +4,8 @@ import type { RapierRigidBody } from '@react-three/rapier'
 import { Children, cloneElement, isValidElement, useRef, useState } from 'react'
 import type { ReactElement } from 'react'
 import type { Group } from 'three'
+import { listener } from '../audio/listener'
+import { useFootsteps } from '../audio/useFootsteps'
 import { useKeyPress } from '../input'
 import type { Vec3 } from '../types'
 import { useFollowCamera } from './useFollowCamera'
@@ -45,6 +47,7 @@ export function ControllableCharacter({
   const jumpTrigger = useKeyPress('s')
   const isMovingRef = useRef(false)
   const [isMoving, setIsMoving] = useState(false)
+  useFootsteps(isMoving)
 
   useFrame(() => {
     const rigidBody = body.current
@@ -75,6 +78,8 @@ export function ControllableCharacter({
         position={[0, CAPSULE_HALF_HEIGHT + CAPSULE_RADIUS, 0]}
         friction={0}
       />
+      {/* Fuera del grupo que gira, pa que el estereo no se voltee al caminar. */}
+      <primitive object={listener} position={[0, 1.5, 0]} />
       <group ref={group} rotation-y={facing}>
         {Children.map(children, (child) =>
           isValidElement(child)

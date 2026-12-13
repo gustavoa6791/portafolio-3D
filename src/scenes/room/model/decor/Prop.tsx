@@ -1,4 +1,5 @@
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
+import { TorchSound } from '../../../../audio/TorchSound'
 import { Flame } from '../../../../effects/Flame'
 import { Model, decor, decorSizes, flames } from '../../../../models'
 import { FLOOR_TOP } from '../../shared/constants'
@@ -35,6 +36,7 @@ export function Prop({ item }: { item: DecorItem }) {
   const model = (
     <group scale={scale}>
       <Model src={decor[item.name]} lidAngle={item.open === undefined ? undefined : (item.open * Math.PI) / 180} />
+      {(item.name === 'torch' || item.name === 'torchMounted') && <TorchSound position={flames[item.name]![0].position} />}
       {flames[item.name]?.map((f, i) => (
         <Flame
           key={i}
