@@ -33,7 +33,8 @@ La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene
 | `characters/` | Modelos y animaciones |
 | `models/` | Registro de modelos 3D (paredes, pisos) y el componente `Model` |
 | `input/` | Teclado |
-| `tsl/` | Renderizador WebGPU, shaders TSL y panel de la sala Estudios |
+| `shaders/` | Shaders, separados en `glsl/` (agua y llama) y `tsl/` (llama y núcleo) |
+| `tsl/` | Renderizador WebGPU y panel de la sala Estudios |
 
 ## Agregar una sala
 

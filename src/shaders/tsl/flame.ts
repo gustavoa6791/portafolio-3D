@@ -4,7 +4,7 @@ import {
   mx_noise_float, positionLocal, sin, smoothstep, time, uniform, uv, vec2, vec3, vec4,
 } from 'three/tsl'
 
-// La misma llama de effects/flameShaders.ts (GLSL), reescrita en TSL.
+// La misma llama de shaders/glsl/flame.ts (GLSL), reescrita en TSL.
 export function createFlameMaterial() {
   const outer = uniform(new Color('#c92a05'))
   const middle = uniform(new Color('#ff7a0a'))

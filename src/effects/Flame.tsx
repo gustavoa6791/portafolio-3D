@@ -3,7 +3,7 @@ import { useId, useMemo, useRef } from 'react'
 import { AdditiveBlending, CanvasTexture, Color, PlaneGeometry, ShaderMaterial } from 'three'
 import type { Sprite } from 'three'
 import type { Vec3 } from '../types'
-import { flameFragment, flameVertex } from './flameShaders'
+import { flameFragment, flameVertex } from '../shaders/glsl/flame'
 import { gpuMaterials, useIsGpu } from './gpu'
 
 // Un solo material y geometria pa todas las llamas: el shader se compila una vez.

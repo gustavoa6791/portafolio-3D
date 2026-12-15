@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber'
 import { Color, ShaderMaterial } from 'three'
 import type { Vec3 } from '../../../../types'
-import { waterFragment, waterVertex } from './shaders'
+import { waterFragment, waterVertex } from '../../../../shaders/glsl/water'
 
 // Un solo material pa todas las piezas de agua: el shader se compila una vez.
 const waterMaterial = new ShaderMaterial({
@@ -21,7 +21,7 @@ const waterMaterial = new ShaderMaterial({
 // Vertices por unidad de mundo
 const SEGMENTS_PER_UNIT = 6
 
-// Agua animada (shaders.ts) a la altura `position.y`, de `size` [ancho, fondo].
+// Agua animada (shaders/glsl/water.ts) a la altura `position.y`, de `size` [ancho, fondo].
 // Se ve por las rejillas.
 export function Water({ position, size }: { position: Vec3; size: [number, number] }) {
   useFrame(({ clock }) => {

@@ -1,5 +1,6 @@
+// Sala simple de cajas: el modelo de partida antes de decorar (ninguna sala
+// la usa ahora).
 export { PrimitiveRoom } from './primitive/PrimitiveRoom'
-export { BoxProp } from './primitive/BoxProp'
 export { ROOM_CAMERA_BOUNDS } from './shared/constants'
 export type { DoorConfig } from './shared/types'
 export { ModelRoom } from './model/ModelRoom'

@@ -1,6 +1,6 @@
 import { WebGPURenderer } from 'three/webgpu'
 import { gpuMaterials } from '../effects/gpu'
-import { createFlameMaterial } from './flame'
+import { createFlameMaterial } from '../shaders/tsl/flame'
 import { tslStore } from './store'
 
 // Renderizador de Estudios. Sin WebGPU usa WebGL2 con el mismo codigo.

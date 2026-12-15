@@ -5,12 +5,12 @@ import { PerspectiveCamera } from 'three'
 import type { Group } from 'three'
 import type { WebGPURenderer } from 'three/webgpu'
 import { Label } from '../effects/Label'
-import { createOrb } from './orb'
+import { createOrb } from '../shaders/tsl/orb'
 import { PALETTES, tslStore, useTslState } from './store'
 
 const POSITION: [number, number, number] = [0, 3.6, -7]
 
-// La bola de energia de Estudios, con particulas (ver orb.ts).
+// La bola de energia de Estudios, con particulas (ver shaders/tsl/orb.ts).
 export default function TslCore() {
   const [orb] = useState(createOrb)
   const { orbit } = useTslState()
