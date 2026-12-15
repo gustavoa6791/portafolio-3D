@@ -20,6 +20,8 @@ npm run lint
 
 **Controles:** flechas para moverse, `S` para saltar, `E` o `Enter` para ver un detalle (o clic sobre el objeto), `H` para ver los helpers de luz y sombras, `M` para silenciar, `R` para rearmar en el Hub las letras del nombre y las pilas de barriles y cajas.
 
+La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene WebGPU). Ahí: `Q`/`A` velocidad del núcleo, `W`/`Z` deformación, `C` color, `V` vista libre con el mouse, `R` valores iniciales.
+
 ## Estructura (`src/`)
 
 | Carpeta | Contenido |
@@ -31,6 +33,7 @@ npm run lint
 | `characters/` | Modelos y animaciones |
 | `models/` | Registro de modelos 3D (paredes, pisos) y el componente `Model` |
 | `input/` | Teclado |
+| `tsl/` | Renderizador WebGPU, shaders TSL y panel de la sala Estudios |
 
 ## Agregar una sala
 

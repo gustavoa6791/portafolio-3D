@@ -28,6 +28,8 @@ type ControllableCharacterProps = {
   // Limites de la sala: la camara se detiene cuando se ve el borde sur del
   // piso y el muro de cada costado (ver useFollowCamera).
   cameraBounds?: CameraBounds
+  // false: la camara deja de seguir (vista libre).
+  followCamera?: boolean
 }
 
 // Capsula del personaje: radio 0.5 + 2 * 0.6 de cuerpo = 2.2 de alto total
@@ -42,6 +44,7 @@ export function ControllableCharacter({
   facing = 0,
   disabled = false,
   cameraBounds,
+  followCamera = true,
 }: ControllableCharacterProps) {
   const body = useRef<RapierRigidBody>(null)
   const group = useRef<Group>(null)
@@ -68,7 +71,7 @@ export function ControllableCharacter({
     if (moving) group.current.rotation.y = Math.atan2(x, z)
   })
 
-  useFollowCamera(group, cameraBounds)
+  useFollowCamera(group, cameraBounds, followCamera)
 
   return (
     <RigidBody ref={body} name={PLAYER_NAME} colliders={false} lockRotations position={position}>

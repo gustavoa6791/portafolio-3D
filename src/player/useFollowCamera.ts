@@ -69,13 +69,13 @@ function maxFollowX(camera: PerspectiveCamera, bounds: CameraBounds) {
 // Separado de ControllableCharacter para poder reusarlo en otro contexto
 // (una cutscene, una camara distinta por sala) sin arrastrar la logica de
 // movimiento/input del jugador.
-export function useFollowCamera(groupRef: RefObject<Group | null>, bounds?: CameraBounds) {
+export function useFollowCamera(groupRef: RefObject<Group | null>, bounds?: CameraBounds, enabled = true) {
   const { camera } = useThree()
   const lagX = useRef<number | null>(null)
 
   useFrame((_, delta) => {
     const group = groupRef.current
-    if (!group) return
+    if (!group || !enabled) return
 
     // Posicion de MUNDO: el grupo vive dentro de un RigidBody, asi que su
     // position local siempre es 0 — el que se mueve es el cuerpo fisico.

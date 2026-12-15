@@ -1,10 +1,7 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { useEffect } from 'react'
 import { ContactForm } from './ContactForm'
 import { interaction, useDetailModal } from './store'
 import './interaction.css'
-
-// Se descarga solo al abrirla: WebGPU y TSL pesan y no hacen falta pa caminar.
-const TslDemo = lazy(() => import('../tsl/TslDemo'))
 
 // Modal de detalle (03b, 04b, 06b...). Se cierra con Esc, con la X o
 // haciendo clic fuera. Mientras esta abierto, App bloquea el movimiento.
@@ -24,7 +21,7 @@ export function DetailModal() {
 
   return (
     <div className="modal-backdrop" onClick={interaction.close}>
-      <div className={content.demo ? 'modal modal-wide' : 'modal'} role="dialog" aria-modal="true" aria-label={content.title} onClick={(e) => e.stopPropagation()}>
+      <div className="modal" role="dialog" aria-modal="true" aria-label={content.title} onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={interaction.close} aria-label="Cerrar" autoFocus>
           ✕
         </button>
@@ -60,11 +57,6 @@ export function DetailModal() {
           </div>
         )}
         {content.form && <ContactForm to={content.form.to} />}
-        {content.demo === 'tsl' && (
-          <Suspense fallback={<p className="modal-meta">Cargando demo…</p>}>
-            <TslDemo />
-          </Suspense>
-        )}
       </div>
     </div>
   )

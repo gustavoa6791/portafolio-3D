@@ -12,8 +12,6 @@ export type ModalContent = {
   links?: { label: string; href: string; download?: string }[]
   // Formulario de contacto (ver ContactForm.tsx): `to` es el destinatario.
   form?: { to: string }
-  // Demo en vivo dentro del modal (ver src/tsl): lo hace mas ancho.
-  demo?: 'tsl'
 }
 
 // Almacen fuera de React: lo leen el DOM (DetailModal, App) y la escena 3D

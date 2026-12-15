@@ -1,6 +1,8 @@
 import type { ComponentType, JSX } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { useLayoutEffect } from 'react'
+import type { SkinnedMesh } from 'three'
+import { useIsGpu } from '../effects/gpu'
 import { enableShadows } from '../lighting/enableShadows'
 import { useCharacter } from './useCharacter'
 
@@ -32,6 +34,18 @@ export function createCharacter({ Mesh, animationUrls }: CharacterConfig) {
       moving ? 'Walking_A' : 'Idle_A',
       jumpTrigger ? { clip: JUMP_CLIP, id: jumpTrigger, verticalArc: JUMP_ARC } : null,
     )
+
+    // WebGPU reescribe `skinIndex` (8 bits -> 32) dentro de la geometria, que es
+    // compartida por cache: al volver a WebGL el personaje no se dibujaria. En
+    // esa sala usa una copia propia.
+    const gpu = useIsGpu()
+    useLayoutEffect(() => {
+      if (!gpu) return
+      group.current?.traverse((o) => {
+        const mesh = o as SkinnedMesh
+        if (mesh.isSkinnedMesh) mesh.geometry = mesh.geometry.clone()
+      })
+    }, [gpu, group])
 
     useLayoutEffect(() => {
       if (group.current) enableShadows(group.current, { receive: false })

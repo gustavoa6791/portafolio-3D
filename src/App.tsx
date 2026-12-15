@@ -1,5 +1,6 @@
 import { Suspense, useCallback, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
+import type { GLProps } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
 import { RogueHooded } from './characters'
@@ -10,13 +11,25 @@ import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ResetButton } from './physics/ResetButton'
 import { ControllableCharacter } from './player'
 import { ROOM_CAMERA_BOUNDS, SCENES } from './scenes'
+import { useTslState } from './tsl/store'
+import { TslHud } from './tsl/TslHud'
 import './App.css'
+
+// Estudios se dibuja con WebGPU y TSL; el resto, con WebGL y GLSL.
+const createGpuRenderer = (async (props) => {
+  const { createRenderer } = await import('./tsl/renderer')
+  return createRenderer(props.canvas as HTMLCanvasElement)
+}) as GLProps
 
 function App() {
   const { scene, spawn, facing, fading, navigate } = useSceneNavigation()
   const Scene = SCENES[scene]
-  const [ready, setReady] = useState(false)
-  const markReady = useCallback(() => setReady(true), [])
+  const gpu = scene === 'studies'
+  const renderer = gpu ? 'webgpu' : 'webgl'
+  // Que renderizador ya tiene su escena lista (null: primera carga).
+  const [ready, setReady] = useState<string | null>(null)
+  const markReady = useCallback(() => setReady(renderer), [renderer])
+  const { orbit } = useTslState()
   const modal = useDetailModal()
 
   // Al cambiar de sala se cierra cualquier detalle abierto.
@@ -24,7 +37,8 @@ function App() {
 
   return (
     <>
-      <Canvas shadows="percentage" dpr={[1, 1.5]} camera={{ position: [0, 9, 10], fov: 50 }}>
+      {/* key: un canvas no puede cambiar de renderizador, se monta otro. */}
+      <Canvas key={renderer} gl={gpu ? createGpuRenderer : undefined} shadows="percentage" dpr={[1, 1.5]} camera={{ position: [0, 9, 10], fov: 50 }}>
         <Suspense fallback={null}>
           <ambientLight intensity={0.35} />
           <SunLight />
@@ -37,6 +51,7 @@ function App() {
               speed={7}
               disabled={fading || modal !== null}
               cameraBounds={ROOM_CAMERA_BOUNDS}
+              followCamera={!(gpu && orbit)}
             >
               <RogueHooded />
             </ControllableCharacter>
@@ -45,9 +60,11 @@ function App() {
         </Suspense>
       </Canvas>
       <ResetButton />
+      {gpu && <TslHud />}
       <DetailModal />
-      <LoadingScreen ready={ready} />
-      <SceneFade active={fading} durationMs={FADE_MS} />
+      <LoadingScreen ready={ready !== null} />
+      {/* Sigue en negro mientras arranca el otro renderizador. */}
+      <SceneFade active={fading || (ready !== null && ready !== renderer)} durationMs={FADE_MS} />
     </>
   )
 }

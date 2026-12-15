@@ -1,32 +1,40 @@
-.tsl {
-  margin-top: 16px;
-}
-
-.tsl-view {
-  height: min(420px, 50vh);
-  overflow: hidden;
+.tsl-hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  padding: 12px 16px;
+  border: 1px solid rgba(159, 179, 255, 0.45);
   border-radius: 10px;
-  background: #0b0f1f;
-  touch-action: none;
+  background: rgba(10, 14, 28, 0.88);
+  color: #f1f3f9;
+  font: 500 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-.tsl-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 22px;
-  margin-top: 14px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.tsl-controls label {
+.tsl-hud p {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  margin: 8px 0 0;
 }
 
-.tsl-note {
-  margin: 12px 0 0;
-  font-size: 12px;
-  color: #5a6072;
+.tsl-hud .tsl-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tsl-hud kbd {
+  min-width: 14px;
+  padding: 3px 6px;
+  border: 1px solid rgba(159, 179, 255, 0.6);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  font: 700 12px/1 system-ui, sans-serif;
+  text-align: center;
+}
+
+.tsl-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
 }

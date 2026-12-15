@@ -4,6 +4,7 @@ import { AdditiveBlending, CanvasTexture, Color, PlaneGeometry, ShaderMaterial }
 import type { Sprite } from 'three'
 import type { Vec3 } from '../types'
 import { flameFragment, flameVertex } from './flameShaders'
+import { gpuMaterials, useIsGpu } from './gpu'
 
 // Un solo material y geometria pa todas las llamas: el shader se compila una vez.
 const flameMaterial = new ShaderMaterial({
@@ -50,6 +51,7 @@ type FlameProps = {
 // borde deformado por ruido que sube. Detras, un halo difuso aditivo.
 export function Flame({ position, height = 0.4 }: FlameProps) {
   const glow = useRef<Sprite>(null)
+  const material = useIsGpu() ? gpuMaterials.flame : flameMaterial
   // Fase del halo, sacada del id del componente (estable y distinta en cada uno).
   const id = useId()
   const phase = useMemo(() => [...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 997, 7) / 10, [id])
@@ -67,7 +69,7 @@ export function Flame({ position, height = 0.4 }: FlameProps) {
       <sprite ref={glow} position={[0, height * 0.45, 0]} renderOrder={2}>
         <spriteMaterial map={getGlowTexture()} blending={AdditiveBlending} transparent depthWrite={false} opacity={0.28} />
       </sprite>
-      <mesh geometry={flameGeometry} material={flameMaterial} scale={[height * 0.75, height * 1.1, 1]} renderOrder={3} />
+      <mesh geometry={flameGeometry} material={material} scale={[height * 0.75, height * 1.1, 1]} renderOrder={3} />
     </group>
   )
 }
