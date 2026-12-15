@@ -22,6 +22,8 @@ npm run lint
 
 La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene WebGPU). Ahí: `Q`/`W` bajan y suben la velocidad del núcleo (hasta 6), `Z`/`X` la deformación (hasta 2), `C` color, `V` vista libre con el mouse, `R` valores iniciales.
 
+Las peanas de Estudios y Proyectos muestran objetos propios modelados en Blender, con textura pintada; Habilidades usa matcap. Al cambiar de sala el fundido espera a que la nueva esté lista, y la barra de carga solo aparece si tarda.
+
 ## Estructura (`src/`)
 
 | Carpeta | Contenido |
@@ -35,6 +37,7 @@ La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene
 | `input/` | Teclado |
 | `shaders/` | Shaders, separados en `glsl/` (agua y llama) y `tsl/` (llama y núcleo) |
 | `tsl/` | Renderizador WebGPU y panel de la sala Estudios |
+| `assets/Custom/` | Modelos propios hechos en Blender (fuentes en `blender/`) |
 
 ## Agregar una sala
 
