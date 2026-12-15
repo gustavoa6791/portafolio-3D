@@ -1,0 +1,102 @@
+.character-picker {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: #f1f3f9;
+  font: 700 13px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.character-picker button {
+  border: 1px solid rgba(159, 179, 255, 0.45);
+  border-radius: 10px;
+  background: rgba(10, 14, 28, 0.88);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.character-picker button:hover {
+  background: #1c2440;
+}
+
+.character-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
+}
+
+.character-toggle img {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
+  object-position: top;
+}
+
+/* El slide entra desde la derecha. */
+.character-slide {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  transform: translateX(calc(100% + 24px));
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+}
+
+.character-slide.is-open {
+  transform: none;
+  visibility: visible;
+}
+
+.character-slide ul {
+  display: flex;
+  gap: 8px;
+  /* 4 tarjetas a la vista; el resto, con las flechas. */
+  width: min(408px, calc(100vw - 120px));
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.character-slide li {
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.character-card {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 96px;
+  padding: 6px 4px 8px;
+}
+
+.character-card img {
+  width: 84px;
+  height: 104px;
+  object-fit: contain;
+}
+
+.character-picker .character-card[aria-pressed='true'] {
+  border-color: #7df9ff;
+  background: #24305a;
+}
+
+.character-picker .character-arrow {
+  width: 32px;
+  font-size: 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-slide {
+    transition: none;
+  }
+}

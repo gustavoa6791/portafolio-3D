@@ -3,7 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import type { GLProps } from '@react-three/fiber'
 import { Environment } from '@react-three/drei'
 import { Physics } from '@react-three/rapier'
-import { RogueHooded } from './characters'
+import { CharacterPicker, useSelectedCharacter } from './characters'
 import { DetailModal, interaction, useDetailModal } from './interaction'
 import { SunLight } from './lighting/SunLight'
 import { LoadingScreen, OnReady } from './loading'
@@ -31,6 +31,7 @@ function App() {
   const markReady = useCallback(() => setReady(renderer), [renderer])
   const { orbit } = useTslState()
   const modal = useDetailModal()
+  const { Character } = useSelectedCharacter()
 
   // Al cambiar de sala se cierra cualquier detalle abierto.
   useEffect(() => interaction.close(), [scene])
@@ -53,13 +54,14 @@ function App() {
               cameraBounds={ROOM_CAMERA_BOUNDS}
               followCamera={!(gpu && orbit)}
             >
-              <RogueHooded />
+              <Character />
             </ControllableCharacter>
           </Physics>
           <OnReady onReady={markReady} />
         </Suspense>
       </Canvas>
       <ResetButton />
+      <CharacterPicker />
       {gpu && <TslHud />}
       <DetailModal />
       <LoadingScreen ready={ready !== null} />

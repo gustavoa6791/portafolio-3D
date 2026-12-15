@@ -1,6 +1,6 @@
 import type { ComponentType, JSX } from 'react'
 import { useGLTF } from '@react-three/drei'
-import { useLayoutEffect } from 'react'
+import { Suspense, useLayoutEffect } from 'react'
 import type { SkinnedMesh } from 'three'
 import { useIsGpu } from '../effects/gpu'
 import { enableShadows } from '../lighting/enableShadows'
@@ -56,5 +56,13 @@ export function createCharacter({ Mesh, animationUrls }: CharacterConfig) {
       </group>
     )
   }
-  return Character
+  // Suspense propio: al cambiar de personaje, mientras carga solo falta el, no
+  // se queda en blanco toda la sala.
+  return function LazyCharacter(props: CharacterProps) {
+    return (
+      <Suspense fallback={null}>
+        <Character {...props} />
+      </Suspense>
+    )
+  }
 }

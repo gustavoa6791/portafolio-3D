@@ -1,3 +1,5 @@
 export { Barbarian, Knight, Mage, Ranger, Rogue, RogueHooded } from './characters'
+export { CharacterPicker } from './CharacterPicker'
+export { useSelectedCharacter } from './store'
 export { createCharacter } from './createCharacter'
 export type { CharacterProps } from './createCharacter'

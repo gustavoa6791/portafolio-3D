@@ -30,7 +30,7 @@ La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene
 | `scenes/room/` | Piezas de una sala: muros, puertas, mapa ASCII |
 | `navigation/` | Cambio de escena con fundido |
 | `player/` | Personaje controlable y cámara de seguimiento |
-| `characters/` | Modelos y animaciones |
+| `characters/` | Modelos, animaciones y selector de personaje |
 | `models/` | Registro de modelos 3D (paredes, pisos) y el componente `Model` |
 | `input/` | Teclado |
 | `shaders/` | Shaders, separados en `glsl/` (agua y llama) y `tsl/` (llama y núcleo) |
