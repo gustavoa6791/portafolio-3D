@@ -11,6 +11,7 @@ import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ResetButton } from './physics/ResetButton'
 import { ControllableCharacter } from './player'
 import { ROOM_CAMERA_BOUNDS, SCENES } from './scenes'
+import type { SceneId } from './scenes'
 import { useTslState } from './tsl/store'
 import { TslHud } from './tsl/TslHud'
 import './App.css'
@@ -26,9 +27,11 @@ function App() {
   const Scene = SCENES[scene]
   const gpu = scene === 'studies'
   const renderer = gpu ? 'webgpu' : 'webgl'
-  // Que renderizador ya tiene su escena lista (null: primera carga).
-  const [ready, setReady] = useState<string | null>(null)
-  const markReady = useCallback(() => setReady(renderer), [renderer])
+  // Ultima sala que termino de cargar (null: primera carga). Mientras no sea la
+  // actual, se queda en negro y, si tarda, sale la barra de carga.
+  const [readyScene, setReadyScene] = useState<SceneId | null>(null)
+  const markReady = useCallback(() => setReadyScene(scene), [scene])
+  const pending = readyScene !== scene
   const { orbit } = useTslState()
   const modal = useDetailModal()
   const { Character } = useSelectedCharacter()
@@ -46,6 +49,8 @@ function App() {
           <Environment preset="forest" environmentIntensity={0.6} />
           <Physics key={scene}>{/* key={scene}: recrear escena descarta elementos de la anterior */}
             <Scene onNavigate={navigate} />
+            {/* Dentro de Physics: se monta de nuevo en cada sala y solo corre cuando todo cargo. */}
+            <OnReady onReady={markReady} />
             <ControllableCharacter
               position={spawn}
               facing={facing}
@@ -57,16 +62,15 @@ function App() {
               <Character />
             </ControllableCharacter>
           </Physics>
-          <OnReady onReady={markReady} />
         </Suspense>
       </Canvas>
       <ResetButton />
       <CharacterPicker />
       {gpu && <TslHud />}
       <DetailModal />
-      <LoadingScreen ready={ready !== null} />
-      {/* Sigue en negro mientras arranca el otro renderizador. */}
-      <SceneFade active={fading || (ready !== null && ready !== renderer)} durationMs={FADE_MS} />
+      <LoadingScreen ready={!pending} firstLoad={readyScene === null} />
+      {/* Sigue en negro hasta que la sala nueva (y su renderizador) este lista. */}
+      <SceneFade active={fading || (readyScene !== null && pending)} durationMs={FADE_MS} />
     </>
   )
 }
