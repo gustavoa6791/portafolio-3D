@@ -1,12 +1,11 @@
 import type { DecorItem } from '../room'
 
-// Decoracion de la sala Experiencia (modelos de models/decor.ts, medidas en
-// models/decorSizes.ts). Las peanas (varita y espada) van aparte
-// (ExperienceScene), al norte, en x = -4 y 4, z = -5.5. El piso (floor.ts)
-// lleva un camino en Z de rejillas: barra de arriba en z -4 a -2 (x hasta -6), tramo
-// vertical en x -6 a -4 (z -4 a 4) y barra de abajo en z 6 a 8 (x 0 a 12); la plaza ocupa x -8 a 0,
-// z 4 a 12; el camino de piedra va por x 0 a 4 y baja hasta la puerta (z 2 a 6).
-// Los objetos de piso van agrandados (scale) pa que se noten.
+// Decoracion de Experiencia (medidas en models/decorSizes.ts). Las peanas van
+// aparte, al fondo en x = -4 y 4, z = -5.5. El piso tiene una Z de rejillas:
+// arriba en z -4 a -2 (x hasta -6), baja por x -6 a -4 y abajo en z 6 a 8
+// (x 0 a 12). La plaza es x -8 a 0, z 4 a 12, y el camino de piedra va por x 0
+// a 4 hasta la puerta (z 2 a 6).
+// Las cosas del piso van agrandadas pa que se noten.
 export const EXPERIENCE_DECOR: DecorItem[] = [
   // Pared del fondo: banderas amarillas (el color de la puerta de Experiencia)
   // en los extremos y estantes detras de las peanas.
@@ -34,9 +33,8 @@ export const EXPERIENCE_DECOR: DecorItem[] = [
   { name: 'candleTriple', x: -7.2, z: -4.9, scale: 2.2, collide: false },
   { name: 'candleTriple', x: 7.2, z: -3.4, scale: 2.2, collide: false },
 
-  // Puesto de trabajo, al sur a la izquierda, junto a la plaza (x desde -8):
-  // escritorio (mesa) con dos sillas y lo que hay encima. La cara de la mesa
-  // queda a 1.0 * scale + 0.05 del piso.
+  // Puesto de trabajo, abajo a la izquierda (desde x -8): mesa con dos sillas.
+  // La mesa mide 1.0 * scale + 0.05 de alto.
   { name: 'tableMedium', x: -9.8, z: 7, scale: 1.5 },
   { name: 'chair', x: -9.8, z: 9.3, rot: 180, scale: 1.5 },
   { name: 'chair', x: -12.2, z: 7, rot: 90, scale: 1.5 },

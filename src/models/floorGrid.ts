@@ -4,8 +4,7 @@ import { floorSizes } from './floorSizes'
 // Unidad base de la grilla = tamaño del tile mas chico (2x2).
 export const FLOOR_GRID_UNIT = 2
 
-// Una celda del mapa: el nombre del tile, con `@90` pa girarlo 90° (una pieza
-// de 4x2 pasa a ocupar 2x4: sirve pa tramos verticales).
+// Una celda del mapa: nombre del piso. Con `@90` se gira (4x2 queda 2x4).
 export type FloorCellToken = FloorName | `${FloorName}@90`
 
 export function parseFloorCell(cell: FloorCellToken): { model: FloorName; rotated: boolean } {
@@ -19,9 +18,7 @@ function footprint(model: FloorName, rotated: boolean): [number, number] {
   return rotated ? [depth, width] : [width, depth]
 }
 
-// (col, row) = la celda donde arranca la esquina de la pieza (no el centro).
-// Devuelve la posicion de mundo del CENTRO, calculada segun el tamaño real
-// de esa pieza (girada si `rotated`).
+// (col, row) es la esquina de la pieza; devuelve donde va su centro.
 export function floorGridPosition(col: number, row: number, model: FloorName, rotated = false): [number, number] {
   const [width, depth] = footprint(model, rotated)
   const x = col * FLOOR_GRID_UNIT + width / 2
@@ -39,15 +36,9 @@ export type FloorGridPlacement = {
   rotY: number
 }
 
-// Compila un mapa visual (como un mapa ASCII de editor de niveles) a
-// posiciones de mundo. Cada fila del array es una fila del piso; cada
-// celda es el nombre del tile (va en su esquina superior-izquierda) o
-// `null` (vacio, o tapado por una pieza vecina mas grande).
-//
-// Una pieza de 4x4 (2x2 celdas) se escribe UNA sola vez en su celda ancla
-// — las otras 3 celdas que ocupa deben quedar en `null`. El compilador
-// valida que el tamaño real de la pieza coincida con los `null` alrededor;
-// si no coincide, o si dos piezas chocan, tira error con la celda exacta.
+// Convierte el mapa escrito en posiciones. Cada celda es un piso o `null`.
+// Una pieza grande se escribe una vez, arriba a la izquierda, y las celdas que
+// tapa van en `null`. Si no cuadra o dos se chocan, dice en que celda.
 export function compileFloorGrid(matrix: FloorGridCell[][]): FloorGridPlacement[] {
   const claimed: boolean[][] = matrix.map((row) => row.map(() => false))
   const placements: FloorGridPlacement[] = []

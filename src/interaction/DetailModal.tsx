@@ -3,8 +3,8 @@ import { ContactForm } from './ContactForm'
 import { interaction, useDetailModal } from './store'
 import './interaction.css'
 
-// Modal de detalle (03b, 04b, 06b...). Se cierra con Esc, con la X o
-// haciendo clic fuera. Mientras esta abierto, App bloquea el movimiento.
+// La ventana de detalle. Se cierra con Esc, la X o clic afuera. Mientras esta
+// abierta el personaje no se mueve.
 export function DetailModal() {
   const content = useDetailModal()
 

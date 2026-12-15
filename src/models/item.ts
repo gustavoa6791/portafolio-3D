@@ -1,6 +1,5 @@
-// Modelos de objetos (props sueltos). Para agregar uno: copia el .glb a
-// assets/Items/, impórtalo aqui, ponlo en `items` con el nombre que quieras y
-// agrega su ajuste de exhibicion en `itemDisplay`. `ItemName` se actualiza solo.
+// Objetos sueltos. Pa agregar uno: copia el .glb a assets/Items/, importalo aqui,
+// ponlo en `items` y su ajuste en `itemDisplay`.
 import spellbookClosed from '../assets/Items/spellbook_closed.glb'
 import spellbookOpen from '../assets/Items/spellbook_open.glb'
 import sword from '../assets/Items/sword_1handed.glb'
@@ -15,13 +14,10 @@ export const items = {
 
 export type ItemName = keyof typeof items
 
-// Como se muestra el objeto sobre una peana (ver interaction/Pedestal.tsx).
-//   scale:   factor pa que se note sobre la peana (los libros, que son bajos,
-//            van mas agrandados).
-//   centerY: altura del centro de la malla sobre el origen del modelo (el
-//            origen no siempre esta al centro); se usa pa centrarlo.
-//   height:  alto del modelo sin escalar; la peana lo usa pa subirlo justo
-//            encima y pa poner el letrero.
+// Como se ve el objeto en la peana:
+// scale:   pa agrandarlo (los libros van mas grandes).
+// centerY: altura de su centro, pa centrarlo.
+// height:  su alto sin escalar, pa ponerlo encima y colocar el letrero.
 export const itemDisplay: Record<ItemName, { scale: number; centerY: number; height: number }> = {
   spellbookClosed: { scale: 3.4, centerY: 0, height: 0.57 },
   spellbookOpen: { scale: 3.4, centerY: 0, height: 0.57 },

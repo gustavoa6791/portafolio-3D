@@ -1,5 +1,5 @@
-// Medidas del pergamino (ProfileScroll). Todo sale de SCALE: para agrandarlo o
-// achicarlo se cambia solo ese numero (el diseño base mide 8.4 x 4.3).
+// Medidas del pergamino. Pa agrandarlo o achicarlo cambia solo SCALE (el original
+// mide 8.4 x 4.3).
 export const SCALE = 1.35
 
 export const WIDTH = 8.4 * SCALE

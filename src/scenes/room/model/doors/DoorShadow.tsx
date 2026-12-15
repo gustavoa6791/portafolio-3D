@@ -4,8 +4,7 @@ import type { computeModelDoorGeometry } from './geometry'
 
 type Geometry = ReturnType<typeof computeModelDoorGeometry>
 
-// Lo que hay detras de la hoja: la losa del umbral (el piso de la sala termina
-// en la linea del muro) y el solido negro que "traga" al jugador al salir.
+// Lo de atras de la puerta: el escalon y el negro donde se "pierde" el personaje.
 export function DoorShadow({ shadow, threshold }: Pick<Geometry, 'shadow' | 'threshold'>) {
   return (
     <>

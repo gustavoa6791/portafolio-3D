@@ -48,9 +48,7 @@ function layout(font: Font, text: string) {
   })
 }
 
-// Titulo del Hub en letras 3D (geometria extruida, material PBR dorado). Cada
-// letra es un cuerpo dinamico: el personaje las puede tumbar, y con R vuelven
-// a su sitio.
+// Mi nombre en letras 3D doradas. Se pueden tumbar y con R vuelven.
 export function HubTitle() {
   const font = useLoader(FontLoader, fontUrl)
   const lines = useMemo(() => LINES.map((line) => ({ ...line, letters: layout(font, line.text) })), [font])

@@ -23,8 +23,7 @@ const flameMaterial = new ShaderMaterial({
 // Plano de 1x1 con el origen cerca de la base, pa que la llama crezca hacia arriba.
 const flameGeometry = new PlaneGeometry(1, 1, 1, 8).translate(0, 0.45, 0)
 
-// Halo: circulo difuso naranja que rodea la llama (mezcla aditiva, bajo opacidad
-// pa que no se sature sobre el piso claro).
+// Brillo naranja alrededor de la llama. Suave, pa que no queme el piso claro.
 let glowTexture: CanvasTexture | undefined
 function getGlowTexture() {
   if (glowTexture) return glowTexture
@@ -47,8 +46,8 @@ type FlameProps = {
   height?: number
 }
 
-// Llama animada con GLSL (flameShaders.ts): un plano que mira a la camara, con
-// borde deformado por ruido que sube. Detras, un halo difuso aditivo.
+// La llama: un plano que siempre mira a la camara y se deforma con ruido (GLSL),
+// con un brillo atras.
 export function Flame({ position, height = 0.4 }: FlameProps) {
   const glow = useRef<Sprite>(null)
   const material = useIsGpu() ? gpuMaterials.flame : flameMaterial

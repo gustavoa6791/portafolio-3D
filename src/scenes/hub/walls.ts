@@ -1,14 +1,13 @@
-// Paredes del hub: 8 columnas x 7 filas, una celda por palabra. Cada celda es
-// un modulo de 4 de pared sobre el borde de la sala; las 4 puntas son esquinas.
+// Paredes del Hub: 8 x 7, cada celda es un pedazo de muro de 4. Las puntas son
+// esquinas.
 //
-//   nombre de models/wall.ts permitido como tramo (walls/pieces.ts):
-//     wall, wallCracked, wallBroken, wallWindowOpen, wallShelves, ...
-//   nombre de puerta de doors.ts: perf estu expe habi proy cont
-//   null = sin pared (interior y fila de abajo, que no lleva muro)
-//   esquinas: wallCorner, wallCornerGated o wallCornerScaffold
+// tramo:   un muro de models/wall.ts (wall, wallCracked, wallBroken...)
+// puerta:  perf estu expe habi proy cont (ver doors.ts)
+// null:    sin pared (el centro y la fila de abajo)
+// esquina: wallCorner, wallCornerGated o wallCornerScaffold
 //
-// Columnas 1-6 de la fila de arriba = x -10, -6, -2, 2, 6, 10.
-// Filas 1-5 de las columnas laterales = z -8, -4, 0, 4, 8.
+// Arriba, columnas 1-6 = x -10, -6, -2, 2, 6, 10.
+// A los lados, filas 1-5 = z -8, -4, 0, 4, 8.
 export const HUB_WALLS = `
   wallCorner  wall  perf  wallWindowClosed  wallShelves   estu  wallCracked   wallCornerGated
   wall        null  null  null              null          null  null          wall

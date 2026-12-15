@@ -3,18 +3,15 @@ import { Model, decor, floors, walls } from '../../models'
 import { FLOOR_TOP } from '../room/shared/constants'
 import { BACK_Z, FRONT_Z, HALF_W, HEIGHT, STAIR_LENGTH, STAIR_WIDTH } from './balconySize'
 
-// Segundo piso de piedra a lo largo de la pared del fondo: abajo un muro con
-// puertas, arriba el balcon con baranda y muros, y una escalera al centro.
-// Lo que se ve son modelos .glb; lo solido son cajas invisibles: el piso de
-// arriba, los muros, la baranda y una rampa sobre los escalones (la
-// capsula no sube peldaños).
+// Balcon del segundo piso: muro con puertas abajo, baranda arriba y escalera al
+// centro. Lo que se ve son modelos; lo que choca son cajas invisibles, con una
+// rampa sobre la escalera porque el personaje no sube escalones.
 
 const DEPTH = FRONT_Z - BACK_Z
 const MID_DECK_Z = (BACK_Z + FRONT_Z) / 2
 const COLUMNS = [-12, -8, -4, 0, 4, 8, 12]
 
-// Muro de abajo, de lado a lado. Su cara queda un poco detras del canto de las
-// losas: si quedan en el mismo plano, esa franja titila (z-fighting).
+// Muro de abajo. Va un poquito atras de las losas pa que no titile.
 const EDGE_INSET = 0.05
 const LOWER = ['wall', 'wallDoorway', 'wallArched', 'wall', 'wallArched', 'wallDoorway', 'wall'] as const
 const LOWER_Z = FRONT_Z - 0.5 - EDGE_INSET
@@ -110,8 +107,7 @@ export function Balcony() {
         rotation={[ANGLE, 0, 0]}
         friction={0}
       />
-      {/* Costados rectos, pa no caerse de lado ni meterse debajo. Terminan un
-          poco antes del pie, que queda libre pa pasar. */}
+      {/* Costados pa no caerse ni meterse debajo. Terminan antes del pie pa poder pasar. */}
       {[-1, 1].map((side) => (
         <CuboidCollider
           key={side}

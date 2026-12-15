@@ -2,21 +2,15 @@ import type { Vec3 } from '../types'
 import type { SectionId } from './sections'
 import type { SceneId } from './types'
 
-// Donde aparece el jugador al entrar a cada sala, segun de donde venga.
-// Las coordenadas salen del centro de las celdas (celda de 2 unidades, salas
-// de 14x12 celdas centradas en el origen, y = 0.2 pa que caiga sobre el piso).
-// Al salir por una puerta aparece 1.25 unidades antes de donde empieza el
-// solido negro de esa puerta, o sea justo al salir de la sombra, sobre la losa.
-// Se guardan aca y no en cada escena pa que las salas se puedan referenciar
-// entre si sin un import circular.
+// Donde aparece el personaje en cada sala segun de donde venga (celdas de 2,
+// y = 0.2 pa que caiga). Al salir queda justo afuera de la sombra de la puerta.
+// Van aqui pa que las salas no se importen entre ellas.
 //
-// Salas de una sola salida: la puerta de regreso esta en la pared opuesta a
-// la puerta del Hub por la que se entro (sigues avanzando en el mismo sentido):
-//   puerta de arriba del Hub    -> sala con la puerta abajo (fila 11)
-//   puerta izquierda del Hub    -> sala con la puerta a la derecha (columna 13)
-//   puerta derecha del Hub      -> sala con la puerta a la izquierda (columna 0)
-// Columna de la puerta de abajo (la sala mide 14 columnas, asi que el centro
-// cae entre la 6 y la 7: Perfil usa una y Estudios la otra).
+// En las salas de una puerta, la salida queda al frente de por donde entraste:
+// puerta de arriba del Hub     -> puerta abajo (fila 11)
+// puerta izquierda del Hub     -> puerta a la derecha (columna 13)
+// puerta derecha del Hub       -> puerta a la izquierda (columna 0)
+// Abajo, Perfil usa la columna 7 y Estudios la 6.
 export const BOTTOM_DOOR_COLS = { profile: 7, studies: 6 }
 
 // Aparece 1.25 antes del negro de la puerta de abajo, en su columna.

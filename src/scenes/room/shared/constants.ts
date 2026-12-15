@@ -1,9 +1,7 @@
 import { FLOOR_GRID_UNIT } from '../../../models'
 
-// Todas las salas miden 14 columnas x 12 filas de celdas, centradas en el
-// origen, con paredes de 4 de alto. PrimitiveRoom valida que cada mapa tenga
-// este tamaño; la camara usa ROOM_CAMERA_BOUNDS pa detenerse cuando el borde
-// sur del piso y los muros de los costados entran en pantalla.
+// Todas las salas son de 14 x 12 celdas con paredes de 4. La camara usa
+// ROOM_CAMERA_BOUNDS pa frenar en los bordes.
 export const ROOM_COLS = 14
 export const ROOM_ROWS = 12
 export const WALL_HEIGHT = 4
@@ -13,8 +11,7 @@ export const FLOOR_THICKNESS = 0.15
 export const FLOOR_TOP = 0.05
 
 export const DOOR_HEIGHT = 3
-// Grosor de los colisionadores invisibles que encierran la celda de afuera de
-// una puerta (costados y fondo) pa que el personaje no se salga de ahi.
+// Grueso de los choques invisibles detras de cada puerta.
 export const DOOR_BLOCKER_THICKNESS = 0.4
 
 // Reborde bajo de la fila sur y grosor de su colision invisible.

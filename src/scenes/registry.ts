@@ -9,9 +9,8 @@ import { SPAWNS } from './spawns'
 import { StudiesScene } from './studies'
 import type { SceneId, SceneProps, SceneTarget } from './types'
 
-// Unico lugar donde se da de alta una escena nueva: agregar su id en
-// types.ts, sus spawns en spawns.ts y su componente aca. 
-// El tipo Record obliga a no olvidar ninguna.
+// Aqui se registran las salas. Pa agregar una: id en types.ts, spawns en
+// spawns.ts y el componente aqui. Si falta alguna, TypeScript avisa.
 export const SCENES: Record<SceneId, ComponentType<SceneProps>> = {
   hub: HubScene,
   profile: ProfileScene,
@@ -22,8 +21,8 @@ export const SCENES: Record<SceneId, ComponentType<SceneProps>> = {
   contact: ContactScene,
 }
 
-// En desarrollo, ?scene=profile (u otra sala) abre esa sala directo, pa revisarla
-// sin caminar desde el hub. En produccion siempre arranca en el hub.
+// En desarrollo, ?scene=profile (u otra) abre esa sala de una. En produccion
+// siempre arranca en el Hub.
 function initialLocation(): SceneTarget {
   if (import.meta.env.DEV) {
     const id = new URLSearchParams(window.location.search).get('scene') as SceneId | null

@@ -1,8 +1,6 @@
-// Modelos de decoracion (banderas, barriles, mesas, sillas, estantes, antorchas,
-// cofres, velas...). Para agregar uno: copia el .glb a assets/Decor/, impórtalo
-// aqui, ponlo en `decor` con el nombre que quieras y agrega sus medidas en
-// decorSizes.ts. `DecorName` se actualiza solo. Los nombres siguen el archivo:
-// table_long_tablecloth.glb -> tableLongTablecloth.
+// Modelos de decoracion. Pa agregar uno: copia el .glb a assets/Decor/,
+// importalo aqui, ponlo en `decor` y sus medidas en decorSizes.ts. El nombre
+// sigue al archivo: table_long.glb -> tableLong.
 import bannerBlue from '../assets/Decor/banner_blue.glb'
 import bannerBrown from '../assets/Decor/banner_brown.glb'
 import bannerGreen from '../assets/Decor/banner_green.glb'
@@ -52,8 +50,8 @@ import barrelSmallStack from '../assets/Decor/barrel_small_stack.glb'
 import barrier from '../assets/Decor/barrier.glb'
 import barrierColumHalf from '../assets/Decor/barrier_colum_half.glb'
 import barrierColumn from '../assets/Decor/barrier_column.glb'
-// Modelo propio, hecho en Blender (fuente en blender/buzon.blend).
-import buzon from '../assets/Decor/buzon.glb'
+// Modelo propio, hecho en Blender (fuente en blender/buzon/buzon.blend).
+import buzon from '../assets/Custom/buzon.glb'
 import barrierCorner from '../assets/Decor/barrier_corner.glb'
 import barrierHalf from '../assets/Decor/barrier_half.glb'
 import bedDecorated from '../assets/Decor/bed_decorated.glb'

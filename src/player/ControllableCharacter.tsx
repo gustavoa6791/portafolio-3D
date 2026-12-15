@@ -17,23 +17,21 @@ import type { CameraBounds } from './useFollowCamera'
 type ControllableCharacterProps = {
   children: React.ReactNode
   speed?: number
-  // Punto de aparicion (y = 0.2 pa que caiga sobre el piso). Solo se lee al
-  // montar; pa moverlo a otra sala se remonta el componente con otro `key`.
+  // Donde aparece (y = 0.2 pa que caiga al piso). Solo cuenta al montarse; pa otra
+  // sala se vuelve a montar con otro `key`.
   position?: Vec3
-  // Hacia donde mira al aparecer (rotation.y; 0 = hacia la camara, PI = hacia
-  // arriba). Despues lo manda la direccion de movimiento.
+  // Hacia donde mira al aparecer (0 = a la camara, PI = arriba).
   facing?: number
   // Ignora el teclado y frena al personaje (ej. durante una transicion).
   disabled?: boolean
-  // Limites de la sala: la camara se detiene cuando se ve el borde sur del
-  // piso y el muro de cada costado (ver useFollowCamera).
+  // Limites de la sala, pa que la camara pare en los bordes (ver useFollowCamera).
   cameraBounds?: CameraBounds
   // false: la camara deja de seguir (vista libre).
   followCamera?: boolean
 }
 
-// Capsula del personaje: radio 0.5 + 2 * 0.6 de cuerpo = 2.2 de alto total
-// (el modelo mide ~2.17). Con radio 0.5 pasa por puertas de 4 unidades.
+// Forma invisible del personaje: radio 0.5 y 2.2 de alto. Asi cabe por las
+// puertas de 4.
 const CAPSULE_RADIUS = 0.5
 const CAPSULE_HALF_HEIGHT = 0.6
 

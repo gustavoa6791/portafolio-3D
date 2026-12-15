@@ -5,8 +5,8 @@ import type { Outward } from './grid'
 
 const HALF = FLOOR_GRID_UNIT / 2
 
-// Todas las medidas de la puerta salen de aqui (funcion pura, sin React): si
-// algo no calza, se revisa y se prueba esta funcion sin montar la escena.
+// Todas las medidas de la puerta salen de aqui. Es solo calculo, pa revisarlo sin
+// armar la escena.
 export function computeDoorGeometry(x: number, z: number, out: Outward) {
   const alongZ = out[1] !== 0
 
@@ -25,13 +25,10 @@ export function computeDoorGeometry(x: number, z: number, out: Outward) {
     ? [DOOR_BLOCKER_THICKNESS, WALL_HEIGHT, FLOOR_GRID_UNIT]
     : [FLOOR_GRID_UNIT, WALL_HEIGHT, DOOR_BLOCKER_THICKNESS]
 
-  // Solido negro: empieza en el centro de la celda de la puerta (mas adentro
-  // del muro, la losa se ve un tramo antes de la oscuridad) y mide 1 celda.
+  // El negro empieza a la mitad de la celda de la puerta.
   const shadowDepth = FLOOR_GRID_UNIT
 
-  // El sensor ocupa la mitad del fondo de la celda de afuera: se activa
-  // cuando el centro del personaje ya paso la boca de la puerta, o sea cuando
-  // esta dentro de la oscuridad y no apenas asomando.
+  // El sensor se activa cuando el personaje ya esta dentro del negro, no asomado.
   const sensorOffset = FLOOR_GRID_UNIT + HALF / 2
 
   return {

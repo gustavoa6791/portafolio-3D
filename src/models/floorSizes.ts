@@ -1,10 +1,7 @@
 import type { FloorName } from './floor'
 
-// Tamaño real [ancho, profundidad] de cada tile, medido desde los bounds
-// del mesh. La mayoria son cuadrados (2x2, 4x4, 8x8), pero los "grate"
-// (no "big_grate") son rectangulares 4x2. Usar esto pa calcular posiciones
-// cuando mezclas tamaños distintos en un mismo piso — no hay grid implicito
-// una vez que mezclas, cada tile se posiciona por su propio centro.
+// Tamaño de cada piso [ancho, fondo], medido del modelo. Casi todos son
+// cuadrados, pero los "grate" (no "big_grate") son de 4x2.
 export const floorSizes: Record<FloorName, [number, number]> = {
   dirtLarge: [4, 4],
   dirtLargeRocky: [4, 4],

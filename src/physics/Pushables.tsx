@@ -16,8 +16,7 @@ const SPOTS = [3, 2, 1].flatMap((count, level) =>
   Array.from({ length: count }, (_, i) => ({ dx: (i - (count - 1) / 2) * STEP, level })),
 )
 
-// Un objeto suelto: cuerpo dinamico, liviano, pa que el personaje lo empuje.
-// El origen del cuerpo va en su centro pa que ruede y gire bien.
+// Un objeto liviano que se puede empujar. El origen va al centro pa que ruede bien.
 function Loose({ kind, position }: { kind: PileKind; position: [number, number, number] }) {
   return (
     <LooseBody home={position}>

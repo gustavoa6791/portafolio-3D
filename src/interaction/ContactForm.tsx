@@ -13,8 +13,8 @@ function validate({ name, email, message }: Fields): Partial<Fields> {
   return errors
 }
 
-// Formulario de contacto (HU-22). No hay servidor: con los datos validos arma
-// un `mailto:` y el envio lo hace la app de correo del visitante.
+// Formulario de contacto (HU-22). No hay servidor: abre el correo del visitante
+// con el mensaje ya armado.
 export function ContactForm({ to }: { to: string }) {
   const [fields, setFields] = useState(EMPTY)
   const [errors, setErrors] = useState<Partial<Fields>>({})

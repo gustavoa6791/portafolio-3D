@@ -2,21 +2,18 @@ import { FLOOR_GRID_UNIT } from '../../../../models'
 import { ROOM_COLS, ROOM_ROWS } from '../../shared/constants'
 import type { Outward } from '../../shared/grid'
 
-// Las paredes con modelo (wall.glb, wall_doorway.glb, wall_corner.glb) miden
-// 4 de largo, 4 de alto y 1 de grosor, centradas en su linea. Eje del muro =
-// x local; la cara que mira al interior de la sala es +z local.
+// Los muros miden 4 de largo, 4 de alto y 1 de grueso. La cara bonita mira a +z
+// (hacia adentro).
 export const WALL_MODULE = 4
 
-// Las lineas de muro pasan por el borde del piso. Las esquinas van en las
-// cuatro puntas y sus brazos (2 de largo) llegan hasta el primer modulo.
+// Los muros van en el borde del piso, con las esquinas en las 4 puntas.
 export const HALF_W = (ROOM_COLS * FLOOR_GRID_UNIT) / 2 // 14
 export const HALF_D = (ROOM_ROWS * FLOOR_GRID_UNIT) / 2 // 12
 
 export type WallSide = 'top' | 'left' | 'right'
 
-// Matriz de paredes: una celda por modulo de 4, mas una celda de esquina en
-// cada punta (8 columnas x 7 filas). Solo se usa el perimetro; la fila de
-// abajo no lleva muro (solo las esquinas).
+// Mapa de paredes: 8 x 7 con las esquinas en las puntas. Solo cuenta el borde y
+// abajo no hay muro.
 export const WALL_COLS = ROOM_COLS / 2 + 1
 export const WALL_ROWS = ROOM_ROWS / 2 + 1
 

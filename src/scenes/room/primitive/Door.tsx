@@ -19,18 +19,12 @@ type DoorProps = DoorConfig & {
   onNavigate: NavigateHandler
 }
 
-// `out` apunta hacia afuera de la sala (la direccion en que se sale por la
-// puerta). Una puerta es:
-//  - la celda de la pared: losa clara + dintel arriba del color de la sala
-//    (en la pared de abajo no hay dintel: ahi no hay muro);
-//  - un solido negro que rellena el hueco. No tiene colision: el personaje lo
-//    atraviesa y, al quedar dentro, no se ve. En la pared de abajo es solo una
-//    zona negra al ras del piso: un volumen alto delante de la camara taparia
-//    al personaje antes de que llegue.
-//  - colisiones invisibles (piso, costados y fondo) en la celda de afuera pa
-//    que el personaje no se salga ni se caiga mientras esta en la sombra.
-// Solo el jugador es un cuerpo dinamico, asi que cualquier interseccion con
-// el sensor es el jugador.
+// `out` apunta hacia afuera. Una puerta es:
+// - una losa clara y un dintel del color de la sala (abajo no hay dintel)
+// - un hueco negro que se atraviesa, y el personaje desaparece ahi (abajo es
+//   solo piso negro pa no taparlo)
+// - choques invisibles afuera pa que no se caiga
+// El sensor solo lo activa el personaje.
 export function Door({ x, z, out, color, label, target, onNavigate }: DoorProps) {
   const isBottom = out[1] === 1
   const g = computeDoorGeometry(x, z, out)

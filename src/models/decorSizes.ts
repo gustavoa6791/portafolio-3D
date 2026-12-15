@@ -1,10 +1,10 @@
 import type { DecorName } from './decor'
 
-// Caja que envuelve cada modelo, medida de su malla (ver decor.ts):
-//   size:   [ancho, alto, fondo]
-//   center: centro de la caja respecto al origen del modelo
-//   bottom: altura del punto mas bajo sobre el origen (0 = el origen esta en la base)
-// Prop.tsx la usa pa el colisionador y pa apoyar el objeto en el piso.
+// Medidas de cada modelo (ver decor.ts). Se usan pa que no se atraviese y pa
+// apoyarlo en el piso:
+// size:   [ancho, alto, fondo]
+// center: centro de la caja desde el origen del modelo
+// bottom: punto mas bajo (0 = el origen esta en la base)
 export const decorSizes: Record<DecorName, { size: [number, number, number]; center: [number, number, number]; bottom: number }> = {
   bannerBlue: { size: [1.5, 3.196, 0.312], center: [0.0, 2.129, 0.534], bottom: 0.531 },
   bannerBrown: { size: [1.5, 3.196, 0.312], center: [0.0, 2.129, 0.534], bottom: 0.531 },

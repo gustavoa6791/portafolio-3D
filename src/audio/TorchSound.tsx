@@ -4,8 +4,7 @@ import type { Vec3 } from '../types'
 import { listener } from './listener'
 import { getCrackle } from './sounds'
 
-// Crepitar de una antorcha como audio posicional: suena desde su lugar y se
-// apaga con la distancia al personaje.
+// El fuego de la antorcha suena desde donde esta: entre mas lejos, mas bajito.
 export function TorchSound({ position }: { position: Vec3 }) {
   const [sound] = useState(() => new PositionalAudio(listener))
 

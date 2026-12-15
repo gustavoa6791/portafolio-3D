@@ -21,11 +21,8 @@ const LEAF_NAME = 'wall_doorway_door'
 const OPEN_ANGLE = Math.PI / 2
 const OPEN_SPEED = 6
 
-// Muro con hueco (wall_doorway.glb). La hoja de la puerta es un nodo aparte
-// cuyo origen es la bisagra: girarlo en Y la abre. Con +z local hacia
-// adentro, un giro positivo la manda hacia afuera, al negro, donde ya no se
-// ve. Se abre sola cuando el jugador entra a la zona de aproximacion.
-// Medidas en geometry.ts; detras de la hoja, DoorShadow; sensores, DoorSensors.
+// Muro con puerta. La hoja gira desde la bisagra y se abre sola al acercarse,
+// hacia afuera, donde ya no se ve. Medidas en geometry.ts.
 export function ModelDoor({ side, at, label, target, onNavigate }: ModelDoorProps) {
   const { scene } = useGLTF(walls.wallDoorway)
   const clone = useMemo(() => scene.clone(), [scene])

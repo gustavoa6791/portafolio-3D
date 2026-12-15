@@ -3,10 +3,7 @@ import { FLOOR_GRID_UNIT } from '../../../models'
 import { COLORS, EDGE_HEIGHT, EDGE_THICKNESS, WALL_HEIGHT } from './constants'
 import { Blocker, Box, Floor } from './primitives'
 
-// Fila de abajo: sin muro visible. El borde se marca con un reborde bajo, y
-// una colision invisible de la altura de una pared va justo en ese limite
-// exterior: se puede caminar hasta el borde sin caerse. Solo el reborde y su
-// colision (el piso lo pone quien lo use).
+// Borde de abajo: un reborde bajo y una pared invisible pa no caerse.
 export function SouthEdgeRim({ x, z }: { x: number; z: number }) {
   const edgeZ = z + FLOOR_GRID_UNIT / 2 - EDGE_THICKNESS / 2
   return (

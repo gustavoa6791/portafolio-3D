@@ -4,12 +4,9 @@ import { ROOM_COLS, ROOM_ROWS } from '../../shared/constants'
 
 export const EMPTY = 'null'
 
-// Lee la matriz de piso: texto con una fila por linea y una celda por palabra
-// (separadas por espacios), ROOM_COLS x ROOM_ROWS. Cada celda es un nombre de
-// models/floor.ts o `null`. Una pieza mas grande que 2x2 se escribe una sola
-// vez (en su celda de arriba a la izquierda) y las celdas que tapa van en
-// `null`; compileFloorGrid valida que cuadre. Un `@90` al final del nombre gira
-// la pieza 90° (stoneWideGrate@90 ocupa 2x4 en vez de 4x2).
+// Lee el mapa del piso: una fila por linea y una palabra por celda (nombre de
+// models/floor.ts o `null`). Una pieza grande se escribe una vez, arriba a la
+// izquierda, con `null` en lo que tapa. `@90` la gira (queda 2x4).
 export function parseFloor(text: string): FloorGridCell[][] {
   const grid = text
     .trim()

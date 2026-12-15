@@ -3,8 +3,7 @@ import { Model, walls } from '../../../../models'
 import { Blocker } from '../../shared/primitives'
 import type { CornerName } from './pieces'
 
-// Esquina: poste en (x, z) con un brazo de 2 hacia -x local y otro hacia +z
-// local. `rotY` los gira pa que miren hacia adentro.
+// Esquina: dos brazos de 2. `rotY` los pone mirando hacia adentro.
 export function Corner({ x, z, rotY, model }: { x: number; z: number; rotY: number; model: CornerName }) {
   return (
     <RigidBody type="fixed" colliders={false} position={[x, 0, z]} rotation={[0, rotY, 0]} friction={0}>

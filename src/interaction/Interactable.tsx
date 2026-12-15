@@ -16,20 +16,20 @@ type InteractableProps = {
   modal: ModalContent
   // Distancia (en el piso) a la que se activa.
   radius?: number
-  // Caja solida [ancho, alto, fondo] apoyada en el piso, centrada en `position`.
-  // Sin ella, el personaje atraviesa el objeto.
+  // Caja pa que no se atraviese [ancho, alto, fondo]. Sin ella se pasa derecho.
   solid?: Vec3
   // Altura del tooltip sobre el piso.
   tooltipHeight?: number
+  // Aro del piso: radio y desplazamiento en X, pa rodear algo mas ancho.
+  ring?: { radius: number; x?: number }
   children: ReactNode
 }
 
 const RING_RADIUS = 1.7
 
-// Objeto con el que se puede interactuar: al acercarse se ilumina un aro en
-// el piso y aparece un tooltip; con E o Enter se abre el modal de detalle
-// (HU-08, HU-10, HU-15...). Con el mouse, pasar por encima muestra lo mismo y
-// el clic abre el modal sin tener que acercarse. Un solo patron pa todas las salas.
+// Lo que se puede tocar: al acercarse sale el aro y el letrero, y con E o Enter se
+// abre el detalle. Con el mouse es pasar por encima y clic. Sirve pa todas las
+// salas.
 export function Interactable({
   position,
   tooltip,
@@ -37,6 +37,7 @@ export function Interactable({
   radius = 2.4,
   solid,
   tooltipHeight = 3.2,
+  ring = { radius: RING_RADIUS },
   children,
 }: InteractableProps) {
   const [near, setNear] = useState(false)
@@ -79,8 +80,8 @@ export function Interactable({
         {children}
       </group>
       {active && (
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.07, 0]}>
-          <ringGeometry args={[RING_RADIUS - 0.12, RING_RADIUS, 48]} />
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[ring.x ?? 0, 0.07, 0]}>
+          <ringGeometry args={[ring.radius - 0.12, ring.radius, 64]} />
           <meshBasicMaterial color="#9fb3ff" transparent opacity={0.85} />
         </mesh>
       )}

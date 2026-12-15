@@ -10,20 +10,14 @@ import { Floor } from '../shared/primitives'
 import { SouthEdge } from '../shared/SouthEdge'
 import { Wall } from './Wall'
 
-// Sala armada con cajas a partir de un mapa ASCII (una celda = un caracter).
-// Celda de 2x2 unidades.
+// Sala hecha con cajas desde un dibujo en texto (un caracter = celda de 2x2):
 //
-//   #  pared (4 de alto). La fila de abajo (la mas cercana a la camara) NO se
-//      dibuja como muro: es un borde bajo con colision invisible, asi la
-//      camara no la tapa y el personaje no se cae.
-//   .  piso libre
-//   +  camino (piso mas oscuro)
-//   s  losa clara (la que va delante de una puerta, como en el Zelda)
-//   cualquier otra letra = puerta, definida en `doors`: ocupa UNA celda
-//   (2 de ancho) y 3 de alto, con dintel del color de la sala. El hueco se
-//   rellena con un solido negro SIN colision: el personaje se mete en el y la
-//   sombra se lo traga. El cambio de escena se activa al fondo, cuando ya esta
-//   dentro (si tiene `target`). Ver Door.tsx.
+// #  pared (abajo es solo un borde bajo, pa no tapar la camara)
+// .  piso
+// +  camino (mas oscuro)
+// s  losa clara frente a una puerta
+// otra letra = puerta (ver `doors` y Door.tsx): 2 de ancho, 3 de alto. El
+// personaje se mete en el negro y ahi cambia de sala.
 type PrimitiveRoomProps = {
   map: string[]
   doors: Record<string, DoorConfig>
@@ -42,10 +36,7 @@ export function PrimitiveRoom({ map, doors, onNavigate, children }: PrimitiveRoo
 
   return (
     <>
-      {/* Un solo colisionador pa todo el piso (en vez de uno por celda). Cubre
-          el rectangulo completo de la sala, incluidas las celdas de puerta;
-          afuera de la sala no hay piso (la celda de afuera de cada puerta
-          trae el suyo). */}
+      {/* Un solo choque pa todo el piso. Afuera no hay piso; cada puerta pone el suyo. */}
       <RigidBody type="fixed" colliders={false}>
         <CuboidCollider
           args={[(ROOM_COLS * FLOOR_GRID_UNIT) / 2, FLOOR_THICKNESS / 2, (ROOM_ROWS * FLOOR_GRID_UNIT) / 2]}

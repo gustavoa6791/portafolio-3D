@@ -3,8 +3,7 @@ import { SECTIONS } from '../sections'
 import type { SectionId } from '../sections'
 import { SPAWNS } from '../spawns'
 
-// Puerta que lleva a la sala de una seccion: su letrero y su destino. La
-// posicion sale de donde este su nombre en la matriz de paredes (walls.ts).
+// Puerta a una seccion: letrero y destino. Donde queda sale del mapa de walls.ts.
 const toSection = (section: SectionId): DoorConfig => ({
   ...SECTIONS[section],
   target: { scene: section, spawn: SPAWNS[section].fromHub },

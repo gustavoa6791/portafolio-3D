@@ -1,7 +1,6 @@
 import { useEffect } from 'react'
 
-// Se monta solo cuando todo lo que suspende dentro del mismo <Suspense> ya
-// cargo (modelos, wasm de la fisica), asi que sirve de senal de "escena lista".
+// Solo aparece cuando ya cargo todo, asi que sirve pa avisar "escena lista".
 export function OnReady({ onReady }: { onReady: () => void }) {
   useEffect(() => {
     onReady()

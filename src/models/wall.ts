@@ -1,7 +1,6 @@
-// Modelos de pared. Para agregar uno: copia el .glb a assets/Walls/, impórtalo
-// aqui y ponlo en `walls` con el nombre que quieras (ese nombre es el que se
-// escribe en la matriz de paredes; habilitalo como tramo o esquina en
-// scenes/room/model/walls/pieces.ts). `WallName` se actualiza solo.
+// Modelos de pared. Pa agregar uno: copia el .glb a assets/Walls/, importalo aqui
+// y ponlo en `walls` (con ese nombre se escribe en el mapa). Tambien hay que
+// habilitarlo en scenes/room/model/walls/pieces.ts.
 import wall from '../assets/Walls/wall.glb'
 import wallTsplit from '../assets/Walls/wall_Tsplit.glb'
 import wallTsplitSloped from '../assets/Walls/wall_Tsplit_sloped.glb'

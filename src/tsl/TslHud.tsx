@@ -16,7 +16,7 @@ const ACTIONS: Record<string, () => void> = {
   KeyR: () => tslStore.reset(),
 }
 
-// Panel de la sala Estudios: muestra las teclas y los valores, y las escucha.
+// Panel de teclas y valores de Estudios.
 export function TslHud() {
   const { speed, amplitude, palette, orbit, backend } = useTslState()
 

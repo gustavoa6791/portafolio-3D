@@ -18,11 +18,8 @@ type ModelProps = JSX.IntrinsicElements['group'] & {
   matcap?: MatcapName
 }
 
-// Prop estatico (sin esqueleto): carga el .glb, lo clona y lo pinta. El clon
-// es necesario pa repetir el mismo modelo en varios lugares (un Object3D solo
-// puede tener un padre/posicion a la vez); la geometria y los materiales se
-// comparten. Los personajes con esqueleto no van aca: usan SkeletonUtils
-// (ver characters/).
+// Pinta un modelo .glb sin esqueleto. Se clona pa poder repetirlo en varios
+// lados. Los personajes no van aqui (ver characters/).
 export function Model({ src, lidAngle, casts = true, matcap, ...props }: ModelProps) {
   const { scene } = useGLTF(src)
   const clone = useMemo(() => scene.clone(), [scene])

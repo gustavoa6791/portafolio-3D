@@ -1,7 +1,6 @@
 import type { ItemName, MatcapName } from '../../models'
 
-// HU-13 y HU-14: habilidades agrupadas por categoria (fuente:
-// docs/CV_Gustavo_Arango_pdf.pdf). Una entrada = una peana.
+// Habilidades por categoria (HU-13 y HU-14, del CV). Una entrada = una peana.
 export type SkillGroup = {
   category: string
   skills: string[]

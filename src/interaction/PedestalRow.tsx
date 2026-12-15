@@ -13,8 +13,7 @@ export type PedestalEntry = {
   modal: ModalContent
 }
 
-// Fila de peanas interactivas, centrada en x = 0 y a lo largo de z. Una por
-// entrada: Estudios, Experiencia... (agregar una entrada reacomoda la fila).
+// Fila de peanas centrada. Una por cada entrada; si agregas una, se acomodan solas.
 type PedestalRowProps = { entries: PedestalEntry[]; z?: number; spacing?: number; y?: number }
 
 export function PedestalRow({ entries, z = -6, spacing = 8, y = 0 }: PedestalRowProps) {

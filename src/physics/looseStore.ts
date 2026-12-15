@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
-// Estado de los objetos sueltos, fuera de React: lo leen la escena 3D (pa
-// rearmar) y el DOM (el boton de reordenar). El contexto no cruza el <Canvas>.
+// Lleva la cuenta de lo que se tumbo. Va fuera de React porque lo usan la escena
+// y el boton.
 const moved = new Set<string>() // los que ya no estan en su sitio
 let resets = 0 // cambia al reordenar: los cuerpos se montan de nuevo
 const listeners = new Set<() => void>()

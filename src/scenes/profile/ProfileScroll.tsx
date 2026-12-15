@@ -4,12 +4,9 @@ import type { Vec3 } from '../../types'
 import { PROFILE } from './content'
 import { BOTTOM, HEIGHT, POST_HEIGHT, POST_X, SCALE, WIDTH } from './scrollSize'
 
-// Pergamino de pie, al lado del avatar, con el nombre, el titular y la bio
-// corta (HU-05: se ve al cargar la sala). Dos postes lo sostienen y el papel
-// se inclina hacia la camara pa que se lea mejor desde arriba. Mira hacia +z.
-// `position` es el centro de su base, en el piso. Medidas en scrollSize.ts.
-// Es solido: el personaje no
-// lo atraviesa.
+// Pergamino con mi nombre, titulo y bio corta (HU-05, se ve al entrar). Esta
+// inclinado pa leerlo desde arriba y no se atraviesa. `position` es el centro de
+// la base. Medidas en scrollSize.ts.
 const TILT = -0.28 // rad: negativo = la parte de arriba se va hacia atras
 const PAPER = '#e8d9b0'
 const EDGE = '#b99a62'

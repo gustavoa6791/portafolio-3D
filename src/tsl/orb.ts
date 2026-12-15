@@ -7,9 +7,8 @@ import {
 
 const PARTICLES = 4000
 
-// Orbe de energia escrito en TSL: el mismo codigo se compila a WGSL (WebGPU) o
-// a GLSL (si el navegador solo tiene WebGL2). Los `uniform` son los valores que
-// mueven las teclas (ver TslHud).
+// La bola de energia, escrita en TSL: sirve con WebGPU y con WebGL2. Las teclas
+// cambian los `uniform` (ver TslHud).
 export function createOrb() {
   const amplitude = uniform(0.35)
   const speed = uniform(1)

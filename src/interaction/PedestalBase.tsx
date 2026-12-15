@@ -1,8 +1,7 @@
 import { PEDESTAL_SIZE } from './pedestalSize'
 
-// Peana de piedra (la parte de abajo). Pedestal le pone un objeto que flota;
-// otras salas pueden ponerle otra cosa encima (ej. el avatar de Perfil). La
-// superficie queda en y = PEDESTAL_SIZE[1] + 0.1.
+// La base de piedra de la peana. Encima va lo que flota, o el avatar en Perfil.
+// La parte de arriba queda en PEDESTAL_SIZE[1] + 0.1.
 export function PedestalBase() {
   return (
     <>

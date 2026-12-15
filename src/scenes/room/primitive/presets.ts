@@ -9,9 +9,8 @@ import type { DoorConfig } from '../shared/types'
 export type ExitSide = 'bottom' | 'left' | 'right'
 
 
-// Sala vacia con una sola puerta `b` y una losa clara delante (adentro).
-// `index` es la columna de la puerta si esta abajo, o su fila si esta en una
-// pared lateral. Los spawns salen del mismo numero (spawns.ts).
+// Sala vacia con una puerta `b`. `index` es su columna (si esta abajo) o su fila
+// (si esta de lado), igual que en spawns.ts.
 export function singleExitMap(side: ExitSide, index: number): string[] {
   const grid: string[][] = Array.from({ length: ROOM_ROWS }, (_, row) =>
     Array.from<unknown, string>({ length: ROOM_COLS }, (_, col) =>

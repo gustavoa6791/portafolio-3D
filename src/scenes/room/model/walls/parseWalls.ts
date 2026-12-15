@@ -8,15 +8,12 @@ export const EMPTY = 'null'
 export type WallSlot = { name: string; side: WallSide; at: number }
 export type CornerSlot = CornerPlacement & { model: CornerName }
 
-// Lee la matriz de paredes: texto con una fila por linea y una celda por
-// palabra (separadas por espacios), WALL_COLS x WALL_ROWS. Cada celda es el
-// nombre de un modelo (pieces.ts), el nombre de una puerta (el `doors` de la
-// sala) o `null`. Devuelve los tramos y las esquinas con su posicion de mundo.
-// Es pura: los errores salen con la fila y columna exactas.
+// Lee el mapa de paredes: una palabra por celda (muro, puerta o `null`) y dice
+// donde va cada cosa. Si algo esta mal, dice fila y columna.
 //
-//   esquinas (las 4 puntas)  -> un nombre de CORNER_NAMES
-//   resto del perimetro      -> modelo, puerta o null (sin pared)
-//   interior y fila de abajo -> null (esa fila no lleva muro, solo esquinas)
+// 4 puntas             -> una esquina (CORNER_NAMES)
+// resto del borde      -> muro, puerta o null
+// centro y fila de abajo -> null (abajo solo van las esquinas)
 export function parseWalls(text: string): { slots: WallSlot[]; corners: CornerSlot[] } {
   const grid = text
     .trim()

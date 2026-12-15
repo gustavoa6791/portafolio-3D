@@ -1,8 +1,8 @@
 import type { PedestalEntry } from '../../interaction'
 import type { ModalContent } from '../../interaction'
 
-// HU-20 a HU-22 (fuente: docs/CV_Gustavo_Arango_pdf.pdf). El telefono no va:
-// el sitio es publico y quedaria indexado.
+// Datos de contacto (HU-20 a HU-22, sacados del CV). El telefono no va porque la
+// pagina es publica.
 const EMAIL = 'gustavo.arango6791@gmail.com'
 const CV_FILE = 'cv-gustavo-arango.pdf'
 

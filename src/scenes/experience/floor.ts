@@ -1,18 +1,14 @@
-// Piso de la sala Experiencia: 14 columnas x 12 filas, una celda (2x2) por palabra.
-// Cada celda es un nombre de models/floor.ts, null, o un nombre con `@90` (pieza
-// girada 90°). Una pieza grande se escribe en su celda ancla (arriba a la
-// izquierda) y las que tapa van en null (ver hub/floor.ts).
+// Piso de Experiencia: 14 x 12 celdas. `@90` gira la pieza y las piezas grandes
+// van una vez, con `null` en lo que tapan (ver hub/floor.ts).
 //
-// Madera oscura de base. Elementos:
-//  - CAMINO EN Z de rejillas delgadas cerradas (stoneWideGrate, 4x2), que se
-//    camina y deja ver agua debajo (el agua sale sola bajo cada rejilla: ver RoomFloor): barra de arriba (fila
-//    4, cols 0-3), tramo vertical (col 4, filas 4-7: dos rejillas giradas @90
-//    una sobre otra, que llegan a la plaza) y barra de abajo, al este de la
-//    plaza (fila 9, cols 7-12).
-//  - PLAZA de 8x8 al sur-oeste (cols 3-6, filas 8-11): libre pa caminar, con
-//    sus cuatro rejillas sobre el agua. No es camino: es donde la Z hace la curva.
-//  - Camino de piedra de las peanas (cols 6-7, filas 2-6), que baja y sigue
-//    hasta la puerta de la derecha (fila 7 y fila 8 desde la col 7).
+// Base de madera oscura y encima:
+// - Z de rejillas (stoneWideGrate) que se camina y deja ver el agua: arriba
+//   (fila 4, cols 0-3), baja (col 4, filas 4-7, giradas) y abajo al este
+//   (fila 9, cols 7-12).
+// - Plaza de 8x8 abajo a la izquierda (cols 3-6, filas 8-11), con 4 rejillas:
+//   ahi da la curva la Z.
+// - Camino de piedra desde las peanas (cols 6-7, filas 2-6) hasta la puerta
+//   derecha (filas 7 y 8).
 export const EXPERIENCE_FLOOR = `
   woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark
   woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark          woodSmallDark

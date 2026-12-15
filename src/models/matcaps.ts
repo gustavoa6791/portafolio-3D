@@ -1,7 +1,6 @@
 import { CanvasTexture, MeshMatcapMaterial, SRGBColorSpace } from 'three'
 
-// Matcap: la imagen de una esfera ya iluminada. El material toma de ahi el
-// color segun hacia donde mira cada cara, sin necesitar luces.
+// Matcap: foto de una esfera ya iluminada que se usa como color, sin luces.
 // Cada uno es [brillo, color base, sombra].
 const PALETTES = {
   gold: ['#fff6c8', '#e0a526', '#5a3405'],

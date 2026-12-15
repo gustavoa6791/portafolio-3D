@@ -2,12 +2,10 @@ import { CuboidCollider, RigidBody } from '@react-three/rapier'
 import { Model, walls } from '../../models'
 import { BACK_FACE, CELLS_FRONT_Z, DIVIDERS } from './cellsSize'
 
-// Cuatro calabozos contra la pared del fondo, uno por categoria. Las rejas son
-// wallGated: se ve a traves, pero no se pasa. Cada celda tiene el frente
-// abierto al centro (3 de ancho) pa entrar hasta la peana.
+// 4 calabozos, uno por categoria. Por las rejas se ve pero no se pasa; el frente
+// tiene un hueco pa entrar.
 
-// Divisorias: de la cara del muro del fondo hasta la cara del frente. No se
-// meten dentro de esos muros pa que las tapas no queden encimadas (titilan).
+// Divisorias. No se meten en los otros muros pa que no titilen.
 const DIVIDER_END = CELLS_FRONT_Z - 0.5
 const DIVIDER_PIECE = (DIVIDER_END - BACK_FACE) / 2
 const DIVIDER_Z = (BACK_FACE + DIVIDER_END) / 2

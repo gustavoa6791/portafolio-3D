@@ -1,7 +1,6 @@
 import { useSyncExternalStore } from 'react'
 
-// Valores del nucleo TSL de la sala Estudios. Van fuera de React y sin three:
-// los escribe el panel (DOM) con el teclado y los lee la escena 3D en cada cuadro.
+// Valores de la bola TSL. Los cambia el panel con el teclado y los lee la escena.
 export const PALETTES = [
   ['#2866c8', '#7df9ff'],
   ['#6a1fc2', '#ff8be8'],

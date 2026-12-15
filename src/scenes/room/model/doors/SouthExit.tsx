@@ -13,10 +13,8 @@ export type SouthExitConfig = DoorConfig & {
   col: number
 }
 
-// Salida por la fila sur, la mas cercana a la camara. Ahi no hay muro (taparia
-// la vista), asi que no hay modelo de puerta: solo la zona negra al ras del
-// piso, las colisiones invisibles de la celda de afuera y el sensor que cambia
-// de escena. Mismas medidas que la puerta inferior de las salas de cajas.
+// Salida de abajo. No hay muro ni puerta porque taparia la vista: solo el piso
+// negro, los choques y el sensor que cambia de sala.
 export function SouthExit({ col, label, target, onNavigate }: SouthExitConfig & { onNavigate: NavigateHandler }) {
   const { x, z } = cellCenter(col, ROOM_ROWS - 1)
   const g = computeDoorGeometry(x, z, [0, 1])

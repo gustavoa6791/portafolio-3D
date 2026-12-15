@@ -10,8 +10,7 @@ import { PALETTES, tslStore, useTslState } from './store'
 
 const POSITION: [number, number, number] = [0, 3.6, -7]
 
-// Nucleo de energia en el centro de la sala Estudios: superficie deformada con
-// ruido y particulas calculadas con un compute shader (ver orb.ts).
+// La bola de energia de Estudios, con particulas (ver orb.ts).
 export default function TslCore() {
   const [orb] = useState(createOrb)
   const { orbit } = useTslState()
@@ -23,16 +22,14 @@ export default function TslCore() {
 
   useEffect(() => () => orb.dispose(), [orb])
 
-  // Con un renderizador asincrono fiber puede dejar la camara con aspect 0 (no
-  // se ve nada): se ajusta aqui al tamaño del lienzo.
+  // Sin esto la camara quedaba mal (aspect 0) y no se veia nada.
   useEffect(() => {
     if (!(camera instanceof PerspectiveCamera) || !size.height) return
     camera.aspect = size.width / size.height
     camera.updateProjectionMatrix()
   }, [camera, size])
 
-  // Al salir de la sala se libera el renderizador. Con espera: fiber todavia lo
-  // usa mientras desmonta, y StrictMode desmonta y vuelve a montar al instante.
+  // Al salir se libera el renderizador, esperando un momento pa no cortarlo antes.
   useEffect(() => {
     window.clearTimeout(disposeTimer.current)
     return () => {

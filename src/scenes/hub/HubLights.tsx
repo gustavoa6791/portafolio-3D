@@ -3,10 +3,8 @@ import { useRef } from 'react'
 import type { Group } from 'three'
 import type { PointLight } from 'three'
 
-// Luz calida del hub, aparte de la global de App: un tinte ambar y unas pocas
-// luces puntuales (una en el cruce central y una por rincon) pa que las
-// antorchas y velas se sientan encendidas. Son pocas a proposito: cada luz
-// puntual cuesta en todos los materiales.
+// Luces calidas del Hub pa que las antorchas se sientan prendidas. Son pocas a
+// proposito porque cada una pesa.
 const WARM = '#ffae5c'
 
 const SPOTS: [number, number, number][] = [

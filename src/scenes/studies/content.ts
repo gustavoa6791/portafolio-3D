@@ -1,7 +1,6 @@
 import type { ItemName } from '../../models'
 
-// HU-08: estudios de la sala Estudios (fuente: docs/CV_Gustavo_Arango_pdf.pdf).
-// Una entrada = una peana. Para agregar un estudio, agrega una entrada.
+// Mis estudios (HU-08, del CV). Una entrada = una peana.
 export type Study = {
   title: string
   institution: string

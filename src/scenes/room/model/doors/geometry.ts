@@ -4,9 +4,8 @@ import { computeDoorGeometry } from '../../shared/doorGeometry'
 import { SIDE_LAYOUT } from '../walls/layout'
 import type { WallSide } from '../walls/layout'
 
-// Medidas de la puerta con modelo. Todo se mide desde la linea central del
-// muro, hacia afuera (+) o hacia la sala (-). Funcion pura: si algo no calza,
-// se revisa aca sin montar la escena.
+// Medidas de la puerta, desde el centro del muro: + afuera, - adentro. Es solo
+// calculo, asi que si algo no cuadra se revisa aqui.
 const SHADOW_START = 0.4 // justo detras de la hoja cerrada (ocupa +-0.39)
 const SHADOW_END = 1.4
 const SHADOW_HEIGHT = 2.75 // no mas alto que el hueco: el muro lo tapa desde la camara
@@ -37,9 +36,8 @@ export function computeModelDoorGeometry(side: WallSide, at: number) {
   return {
     position: [x, 0, z] as Vec3,
     rotY: s.rotY,
-    // Piso, costados, fondo y sensor de la celda de afuera: salen del calculo
-    // de las puertas de cajas, con el centro de la "celda de puerta" 1 hacia
-    // adentro desde la linea del muro.
+    // Celda de afuera (piso, lados, fondo y sensor), igual que en las puertas de
+    // cajas.
     outside: computeDoorGeometry(x - out[0], z - out[1], out),
     shadow: {
       position: outward((SHADOW_START + SHADOW_END) / 2, SHADOW_BOTTOM + shadowTotal / 2),

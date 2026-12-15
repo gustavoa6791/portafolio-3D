@@ -7,11 +7,9 @@ const RAY_START = 0.5 // altura sobre los pies desde donde sale el rayo
 const RAY_LENGTH = 0.9
 const CORRECTION = 15
 
-// Pega el personaje al piso, tambien en rampas: un rayo hacia abajo encuentra
-// la superficie y su normal, y de ahi sale la velocidad vertical. Sin esto
-// resbala al quedarse quieto en la escalera y salta al bajarla. Devuelve la
-// velocidad en y a usar; en el aire, la que ya traia (cae por gravedad).
-// Los objetos sueltos no cuentan como piso: se empujan, no se pisan.
+// Pega el personaje al piso, tambien en la escalera: lanza un rayo hacia abajo.
+// Sin esto se resbala y salta al bajar. En el aire cae normal. Los objetos sueltos
+// no cuentan como piso.
 export function useGroundSnap() {
   const { world, rapier } = useRapier()
 

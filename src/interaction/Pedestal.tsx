@@ -16,10 +16,8 @@ const CLEARANCE = 0.4 // espacio entre la peana y la parte de abajo del objeto
 const GLOW = '#ffe9a8'
 const SYMBOL_SIZE = 1 // alto de las letras cuando flota un simbolo y no un modelo
 
-// Peana de piedra con un objeto que flota y gira despacio encima. El objeto se
-// destaca pa que no se pierda entre la decoracion: chispas, un haz de luz
-// dorado, una luz propia y, si hay `label`, su titulo flotando siempre visible.
-// Flota un modelo (`item`) o unas letras 3D (`symbol`).
+// Peana con algo flotando encima: un modelo (`item`) o letras 3D (`symbol`).
+// Tiene chispas, un haz de luz y su titulo (`label`) pa que se note.
 type PedestalProps = { item?: ItemName; symbol?: string; label?: string; matcap?: MatcapName }
 
 export function Pedestal({ item, symbol, label, matcap }: PedestalProps) {

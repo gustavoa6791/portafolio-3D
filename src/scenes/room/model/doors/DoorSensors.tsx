@@ -14,10 +14,8 @@ type DoorSensorsProps = {
   onApproach: (delta: 1 | -1) => void
 }
 
-// Colisiones invisibles de la celda de afuera (piso, costados, fondo) y los
-// dos sensores: la zona que abre la hoja y, mas al fondo, el que cambia de
-// escena. Solo el jugador es un cuerpo dinamico, asi que cualquier
-// interseccion con un sensor es el jugador.
+// Choques invisibles de la celda de afuera y los dos sensores: uno abre la puerta
+// y el de mas adentro cambia de sala. Solo los activa el personaje.
 export function DoorSensors({ geometry, target, onNavigate, onApproach }: DoorSensorsProps) {
   const g = geometry.outside
   return (

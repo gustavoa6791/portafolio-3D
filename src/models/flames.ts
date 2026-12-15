@@ -1,10 +1,8 @@
 import type { DecorName } from './decor'
 
-// Donde va la llama de cada modelo con mecha o antorcha, en coordenadas del
-// modelo (antes de la escala del objeto): [x, y, z] del centro de la llama y su
-// alto en el modelo. Prop.tsx pinta ahi una llama animada. Los modelos "lit" del
-// pack ya traen una llama fija; los que estan aca son los apagados. Pa agregar uno: medi la punta de su
-// mecha y anotala.
+// Donde va la llama de cada antorcha o vela apagada: [x, y, z] y su alto, sin
+// contar la escala. Los modelos "lit" ya traen llama. Pa agregar uno, mide la
+// punta de la mecha y anotala.
 export type FlameSpot = { position: [number, number, number]; height?: number }
 
 export const flames: Partial<Record<DecorName, FlameSpot[]>> = {

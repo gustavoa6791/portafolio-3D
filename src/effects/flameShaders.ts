@@ -1,5 +1,5 @@
-// Shaders GLSL de la llama. El plano siempre mira a la camara (billboard) y la
-// fase sale de su posicion en el mundo, pa que no parpadeen todas a la vez.
+// Shaders de la llama (GLSL). Siempre mira a la camara y cada una parpadea
+// distinto segun donde esta.
 
 export const flameVertex = /* glsl */ `
   uniform float uTime;
@@ -25,9 +25,8 @@ export const flameVertex = /* glsl */ `
     // Billboard: se desplaza en espacio de camara.
     vec4 mv = viewMatrix * vec4(center, 1.0);
     mv.xy += offset;
-    // La camara mira desde arriba: la punta del plano queda mas lejos y la
-    // pared la recorta. Se acerca a la camara sobre su rayo de vision: en
-    // pantalla se ve igual, solo cambia la profundidad.
+    // Como la camara mira desde arriba, la pared le cortaba la punta. Se acerca un
+    // poco a la camara: se ve igual pero ya no se corta.
     mv.xyz *= 1.0 - size.y / length((viewMatrix * vec4(center, 1.0)).xyz);
     gl_Position = projectionMatrix * mv;
   }

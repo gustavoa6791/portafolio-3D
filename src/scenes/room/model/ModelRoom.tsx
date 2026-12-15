@@ -11,11 +11,9 @@ import { parseWalls } from './walls/parseWalls'
 import { WallSegment } from './walls/WallSegment'
 
 type ModelRoomProps = {
-  // Matriz del piso (ver floor/parseFloor.ts): texto de 14x12 celdas separadas
-  // por espacios; cada celda es un nombre de models/floor.ts o null.
+  // Mapa del piso: 14 x 12, cada celda un piso de models/floor.ts o null.
   floor: string
-  // Matriz de paredes (ver parseWalls): texto de 8x7 celdas separadas por
-  // espacios; cada celda es un nombre de modelo, de puerta o null.
+  // Mapa de paredes: 8 x 7, cada celda un muro, una puerta o null.
   walls: string
   // Nombre de puerta (el que se escribe en la matriz) -> su letrero y destino.
   doors: Record<string, DoorConfig>
@@ -25,11 +23,9 @@ type ModelRoomProps = {
   children?: ReactNode
 }
 
-// Sala con paredes de modelo: la matriz de paredes elige que pieza va en cada
-// tramo, wall_doorway.glb donde hay puerta (con la hoja que se abre) y
-// wall_corner.glb en las esquinas. El lado sur (el mas cercano a la camara) no
-// lleva muro: solo un reborde bajo con colision invisible; las esquinas de
-// abajo cierran los costados.
+// Arma la sala con modelos segun los mapas: muros, puertas que se abren y
+// esquinas. Abajo (el lado de la camara) no hay muro, solo un borde que no deja
+// caer.
 export function ModelRoom({ floor, walls, doors, southExit, onNavigate, children }: ModelRoomProps) {
   const { slots, corners } = parseWalls(walls)
 

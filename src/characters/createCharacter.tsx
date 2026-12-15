@@ -14,17 +14,17 @@ export type CharacterProps = JSX.IntrinsicElements['group'] & {
 type CharacterConfig = {
   // Malla del personaje (los componentes generados en ./models).
   Mesh: ComponentType
-  // URLs de los .glb de animaciones que usa (el orden no importa; la lista es
-  // fija por personaje, asi que la cantidad de hooks no cambia entre renders).
+  // Los .glb con las animaciones que usa (no importa el orden, pero la lista no
+  // debe cambiar de tamaño).
   animationUrls: string[]
 }
 
 const JUMP_CLIP = 'Jump_Full_Short'
 const JUMP_ARC = 1.2
 
-// Fabrica de personajes: todos caminan/idle igual y solo cambian la malla y
-// el pack de animaciones. Agregar uno nuevo es una entrada en characters.tsx.
-// Si el pack no trae el clip de salto, jumpTrigger simplemente no hace nada.
+// Aqui se arman los personajes: todos se mueven igual, solo cambia el cuerpo y
+// las animaciones. Pa agregar otro, una linea en characters.tsx. Si no trae
+// animacion de salto, no salta y ya.
 export function createCharacter({ Mesh, animationUrls }: CharacterConfig) {
   function Character({ moving, jumpTrigger, ...props }: CharacterProps) {
     const clipGroups = animationUrls.map((url) => useGLTF(url).animations) // eslint-disable-line react-hooks/rules-of-hooks
@@ -35,9 +35,8 @@ export function createCharacter({ Mesh, animationUrls }: CharacterConfig) {
       jumpTrigger ? { clip: JUMP_CLIP, id: jumpTrigger, verticalArc: JUMP_ARC } : null,
     )
 
-    // WebGPU reescribe `skinIndex` (8 bits -> 32) dentro de la geometria, que es
-    // compartida por cache: al volver a WebGL el personaje no se dibujaria. En
-    // esa sala usa una copia propia.
+    // Copia propia en la sala WebGPU: WebGPU le cambia un dato al esqueleto
+    // (skinIndex) y al volver al Hub el personaje se volvia invisible.
     const gpu = useIsGpu()
     useLayoutEffect(() => {
       if (!gpu) return

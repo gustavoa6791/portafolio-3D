@@ -14,9 +14,8 @@ export type SceneNavigation = {
   navigate: NavigateHandler
 }
 
-// Estado de "en que sala estoy" y la transicion entre salas: fundido a negro,
-// cambio de escena a mitad, fundido de vuelta. `navigating` evita que un
-// segundo sensor dispare otra transicion mientras la primera esta en curso.
+// Maneja en que sala estas: se pone negro, cambia la sala y vuelve.
+// `navigating` evita que otra puerta se dispare a la mitad.
 export function useSceneNavigation(): SceneNavigation {
   const [scene, setScene] = useState<SceneId>(INITIAL_LOCATION.scene)
   const [spawn, setSpawn] = useState<Vec3>(INITIAL_LOCATION.spawn)

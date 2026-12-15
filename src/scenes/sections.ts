@@ -1,5 +1,5 @@
-// Nombre y color de cada seccion: el letrero y el dintel de su puerta en el Hub.
-// Dentro de su sala, la puerta de regreso lleva el mismo color pero dice HUB.
+// Nombre y color de cada seccion. La puerta de regreso usa el mismo color pero
+// dice HUB.
 export const SECTIONS = {
   profile: { label: 'PERFIL', color: '#3366cc' },
   studies: { label: 'ESTUDIOS', color: '#cc3333' },

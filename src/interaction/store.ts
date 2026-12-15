@@ -14,8 +14,8 @@ export type ModalContent = {
   form?: { to: string }
 }
 
-// Almacen fuera de React: lo leen el DOM (DetailModal, App) y la escena 3D
-// (Interactable). El contexto de React no cruza el <Canvas>, un almacen si.
+// Guarda que ventana esta abierta. Va fuera de React porque lo usan la pagina y
+// la escena 3D, y el contexto de React no pasa al <Canvas>.
 let current: ModalContent | null = null
 const listeners = new Set<() => void>()
 

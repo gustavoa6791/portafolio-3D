@@ -1,8 +1,6 @@
 import type { ItemName } from '../../models'
 
-// HU-10: experiencia laboral de la sala Experiencia (fuente:
-// docs/CV_Gustavo_Arango_pdf.pdf, texto tal cual). Una entrada = una peana.
-// Para agregar una experiencia, agrega una entrada.
+// Experiencia laboral (HU-10, tal cual el CV). Una entrada = una peana.
 export type Experience = {
   role: string
   company: string

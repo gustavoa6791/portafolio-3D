@@ -16,8 +16,8 @@ type LabelProps = {
 
 const PX = 96 // pixeles del canvas por cada `fontSize` de mundo
 
-// Texto 2D de la escena. drei <Text> usa un shader GLSL, asi que con WebGPU se
-// dibuja el texto en un canvas y se pone como textura de un sprite.
+// Texto de la escena. El texto de drei no sirve con WebGPU, asi que ahi se
+// dibuja en un canvas y se pega como imagen.
 export function Label(props: LabelProps) {
   const gpu = useIsGpu()
   if (gpu) return <SpriteLabel {...props} />

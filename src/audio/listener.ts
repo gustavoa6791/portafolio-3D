@@ -3,8 +3,7 @@ import { isTyping } from '../input/isTyping'
 
 const VOLUME = 0.8
 
-// El "oido" de la escena: va montado en el personaje, asi los sonidos
-// posicionales suenan mas fuerte al acercarse.
+// El "oido" del juego va en el personaje, por eso todo suena mas duro de cerca.
 export const listener = new AudioListener()
 listener.setMasterVolume(VOLUME)
 

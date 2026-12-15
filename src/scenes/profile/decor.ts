@@ -1,9 +1,7 @@
 import type { DecorItem } from '../room'
 
-// Decoracion de la sala Perfil (modelos de models/decor.ts, medidas en
-// models/decorSizes.ts). El avatar y el pergamino van aparte (ProfileScene).
-// Salida por el sur (x = 1, z = 11); avatar en x = -7.9 y pergamino en el
-// centro, ambos en z = -5.5.
+// Decoracion de Perfil. Avatar y pergamino van aparte (ProfileScene). Salida al
+// sur (x = 1, z = 11); avatar en x = -7.9 y pergamino al centro, en z = -5.5.
 export const PROFILE_DECOR: DecorItem[] = [
   // Pared del fondo: banderas azules (el color de la puerta de Perfil) en los
   // tramos lisos de los extremos; el centro lo tapa el pergamino.
@@ -20,8 +18,8 @@ export const PROFILE_DECOR: DecorItem[] = [
   { name: 'torchMounted', wall: 'right', at: -8, y: 2.2 },
   { name: 'torchMounted', wall: 'right', at: 8, y: 2.2 },
 
-  // Rincones del fondo. Los objetos de piso van agrandados (scale) pa que se
-  // noten junto al pergamino; el colisionador crece con ellos.
+  // Rincones del fondo. Las cosas van agrandadas pa que se noten, y su choque
+  // crece igual.
   { name: 'barrelLarge', x: -11.8, z: -9.8, scale: 1.6 },
   { name: 'barrelSmallStack', x: -12.1, z: -6.3, rot: 90, scale: 1.6 },
   { name: 'cratesStacked', x: 11.8, z: -9.6, scale: 1.5 },

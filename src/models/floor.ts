@@ -1,9 +1,8 @@
-// Modelos de piso. Para agregar uno: copia el .glb a assets/Floors/, impórtalo
-// aqui y ponlo en `floors` con el nombre que quieras; tambien su tamaño en
-// floorSizes.ts. `FloorName` se actualiza solo.
+// Modelos de piso. Pa agregar uno: copia el .glb a assets/Floors/, importalo
+// aqui, ponlo en `floors` y su tamaño en floorSizes.ts.
 //
-// Nombres: material (dirt, stone, wood, foundation) + tamaño + variante.
-//   Small 2x2 · Large 4x4 · Wide 4x2 · XL 8x8 · Open = version abierta
+// Nombre: material (dirt, stone, wood, foundation) + tamaño + variante.
+// Small 2x2 · Large 4x4 · Wide 4x2 · XL 8x8 · Open = version abierta
 import dirtLarge from '../assets/Floors/floor_dirt_large.glb'
 import dirtLargeRocky from '../assets/Floors/floor_dirt_large_rocky.glb'
 import dirtSmallA from '../assets/Floors/floor_dirt_small_A.glb'

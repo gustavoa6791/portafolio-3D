@@ -33,11 +33,8 @@ function uncoveredCells(placements: ReturnType<typeof compileFloorGrid>): string
   return holes
 }
 
-// Piso de la sala: un solo colisionador pa todo el rectangulo y un modelo por
-// pieza de la matriz (parseFloor.ts). Los modelos de piso traen su cara
-// superior en y = FLOOR_TOP, asi que van a y = 0. A lo largo de la fila sur
-// (la mas cercana a la camara) va un reborde bajo con colision (SouthEdgeRim),
-// salvo en las columnas de `skipRimCols` (donde hay una salida).
+// El piso: un solo choque pa todo y un modelo por pieza. Abajo lleva un borde pa
+// no caerse, menos donde hay salida (`skipRimCols`).
 export function RoomFloor({ map, skipRimCols = [] }: { map: string; skipRimCols?: number[] }) {
   const placements = compileFloorGrid(parseFloor(map))
   const holes = uncoveredCells(placements)
@@ -61,8 +58,7 @@ export function RoomFloor({ map, skipRimCols = [] }: { map: string; skipRimCols?
         .map(({ model, x, z, rotY }) => (
           <Water key={`water-${x}-${z}`} position={[x - HALF_W, WATER_LEVEL, z - HALF_D]} size={footprint(model, rotY)} />
         ))}
-      {/* Faldon oscuro bajo el borde sur: tapa el costado de los pisos que bajan
-          del nivel del suelo (rejillas con agua, de ~1 de hondo) y el agua. */}
+      {/* Borde oscuro abajo pa tapar el costado de las rejillas y el agua. */}
       <Box position={[0, -0.7, HALF_D + 0.2]} size={[ROOM_COLS * FLOOR_GRID_UNIT, 1.8, 0.4]} color={COLORS.edge} />
       {Array.from({ length: ROOM_COLS - 2 }, (_, i) => {
         if (skipRimCols.includes(i + 1)) return null

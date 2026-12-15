@@ -1,9 +1,8 @@
 import type { WallName } from '../../../../models'
 
-// Que nombres de models/wall.ts pueden ir en la matriz de paredes. Solo valen
-// piezas que calcen con el colisionador fijo; las demas (wallTsplit,
-// wallCrossing, wallHalf...) no. Pa habilitar una pieza nueva, agregala aca.
-// La cara con detalle tiene que mirar a +z (hacia adentro de la sala).
+// Muros que se pueden usar en el mapa: solo los que cuadran con el choque
+// (wallTsplit, wallHalf y otros no). Pa agregar uno, ponlo aqui, con la cara
+// bonita hacia +z.
 
 // Tramo: 4 de largo, ~1 de grosor, centrado en su eje.
 export const SEGMENT_NAMES = [

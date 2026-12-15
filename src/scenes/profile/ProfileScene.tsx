@@ -14,12 +14,8 @@ import { PROFILE_WALLS } from './walls'
 // Sala Perfil: salida por la fila sur, que no lleva muro (ver SouthExit).
 const SOUTH_EXIT = { col: BOTTOM_DOOR_COLS.profile, ...exitToHub('profile').b }
 
-// El avatar (un Mage del pack, no el personaje que mueve el visitante) va
-// sobre una peana a la izquierda; el pergamino de pie, a su lado, un poco mas
-// alto y ancho que el avatar.
-// El pergamino va centrado en la sala (x = 0) y el avatar a su izquierda, a 0.4
-// de su borde (la peana mide 1.7 de ancho).
-// Los dos van en la misma fila, hacia el fondo pa que el pergamino (alto) no se salga de la pantalla.
+// El avatar (un Mage) va en una peana a la izquierda y el pergamino centrado a su
+// lado, un poco mas grande. Van al fondo pa que el pergamino quepa en pantalla.
 const ROW_Z = -5.5
 const SCROLL_POSITION: [number, number, number] = [0, 0, ROW_Z] // centro de su base
 const AVATAR_POSITION: [number, number, number] = [-(HALF_EXTENT + 0.4 + 0.85), 0, ROW_Z]

@@ -1,9 +1,7 @@
 import type { DecorItem } from '../room'
 
-// Decoracion de la sala Estudios (modelos de models/decor.ts, medidas en
-// models/decorSizes.ts). Las peanas con los libros van aparte (StudiesScene),
-// en x = -4 y 4, z = -4.5. Salida por el sur (x = -1, z = 11). Los objetos de
-// piso van agrandados (scale) pa que se noten.
+// Decoracion de Estudios. Las peanas van aparte (StudiesScene) en x = -4 y 4,
+// z = -4.5. Salida al sur (x = -1, z = 11). Las cosas del piso van agrandadas.
 export const STUDIES_DECOR: DecorItem[] = [
   // Pared del fondo: banderas rojas (el color de la puerta de Estudios) en los
   // extremos y estantes con libros detras de las peanas.

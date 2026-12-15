@@ -5,9 +5,8 @@ import { useKeyPress } from '../input'
 // Medio lado (unidades) del area que cubre el mapa de sombras: la sala entera.
 const SHADOW_AREA = 20
 
-// Unica luz que proyecta sombras (una sola pa no bajar los FPS). Con la tecla H
-// se muestran los helpers: la luz, la camara de sombras, los ejes y una
-// cuadricula en el piso.
+// La unica luz que hace sombras (mas de una baja los FPS). Con H se ven las
+// ayudas: la luz, la camara de sombras, los ejes y la cuadricula.
 export function SunLight() {
   const [light, setLight] = useState<DirectionalLight | null>(null)
   const showHelpers = useKeyPress('h') % 2 === 1

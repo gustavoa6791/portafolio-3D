@@ -1,12 +1,9 @@
-// Piso del hub: 14 columnas x 12 filas = 28x24 unidades, una celda (2x2) por
-// palabra. Cada celda es un nombre de models/floor.ts o null. Solo el piso; las
-// paredes y las puertas no van aca (ver walls.ts y doors.ts).
+// Piso del Hub: 14 x 12 celdas de 2x2, cada una con un piso o null. Las paredes
+// van en walls.ts y las puertas en doors.ts.
 //
-// Una pieza mas grande (Large 4x4, XL 8x8, Wide 4x2) se escribe una sola vez,
-// en su celda de arriba a la izquierda, y las celdas que tapa van en null.
-// Tamaños en models/floorSizes.ts.
-// Las celdas de piedra llevan, repartidas, variantes rotas, con hierba y decoradas
-// (stoneSmallBroken*, stoneSmallWeeds*, stoneSmallDecorated) pa que no se vea uniforme.
+// Una pieza grande se escribe una vez, arriba a la izquierda, y lo que tapa va en
+// null (tamaños en models/floorSizes.ts).
+// Hay piedras rotas y con pasto pa que no se vea todo igual.
 export const HUB_FLOOR = `
   stoneSmallBrokenA   stoneSmall          stoneSmall          woodSmallDark       woodSmallDark       stoneSmall          stoneSmall          stoneSmallBrokenA   stoneSmall          woodSmallDark       woodSmallDark       stoneSmall          stoneSmall          stoneSmallBrokenA
   stoneSmall          stoneSmallBrokenB   stoneSmall          woodSmallDark       woodSmallDark       stoneSmall          stoneSmall          stoneSmallBrokenB   stoneSmall          woodSmallDark       woodSmallDark       stoneSmallBrokenB   stoneSmall          stoneSmall

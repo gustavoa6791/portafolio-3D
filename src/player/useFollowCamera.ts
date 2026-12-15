@@ -13,11 +13,10 @@ const HORIZONTAL_DOLLY_FACTOR = 0.06
 // detiene: asi el borde queda dentro de la pantalla y no pegado al margen.
 const SOUTH_EDGE_MARGIN = 0.5
 
-// Limites de la sala pa que la camara se detenga en los bordes.
-//  southEdgeZ: Z del borde sur del piso.
-//  halfWidthX: X del borde exterior de las paredes de los costados (la sala
-//              esta centrada en el origen, asi que el otro lado es -halfWidthX).
-//  wallHeight: alto de las paredes.
+// Bordes de la sala pa frenar la camara:
+// southEdgeZ: borde de abajo del piso.
+// halfWidthX: borde de las paredes de los lados (la sala va centrada).
+// wallHeight: alto de las paredes.
 export type CameraBounds = {
   southEdgeZ: number
   halfWidthX: number
@@ -29,9 +28,7 @@ const worldPos = new Vector3()
 
 const pitchOf = () => Math.atan2(CAMERA_OFFSET.y - LOOK_HEIGHT, CAMERA_OFFSET.z)
 
-// Distancia (en Z) que alcanza a ver la camara por debajo, al sur, del punto
-// que sigue, medida a nivel del piso. Sale de la inclinacion de la camara y
-// de la mitad inferior de su campo de vision vertical.
+// Cuanto piso alcanza a ver la camara por debajo del personaje.
 function visibleSouthOfTarget(fovDegrees: number) {
   const bottomRay = pitchOf() + MathUtils.degToRad(fovDegrees) / 2
   return CAMERA_OFFSET.z - CAMERA_OFFSET.y / Math.tan(bottomRay)
@@ -42,11 +39,8 @@ function maxFollowZ(camera: PerspectiveCamera, bounds: CameraBounds) {
   return bounds.southEdgeZ + SOUTH_EDGE_MARGIN - visibleSouthOfTarget(camera.fov)
 }
 
-// X maxima (en valor absoluto) hasta donde sigue la camara de lado. Es la X
-// en la que, con la camara ya detenida al sur, la esquina superior exterior
-// de la pared del costado (la mas cercana a la camara) toca el borde de la
-// pantalla: asi el muro lateral se ve completo y el personaje sigue hasta el.
-// Depende de la proporcion de la ventana (camera.aspect), por eso se calcula.
+// Hasta donde sigue la camara de lado: hasta que se vea completa la pared.
+// Depende del ancho de la ventana.
 function maxFollowX(camera: PerspectiveCamera, bounds: CameraBounds) {
   const pitch = pitchOf()
   const cameraY = CAMERA_OFFSET.y
@@ -58,17 +52,9 @@ function maxFollowX(camera: PerspectiveCamera, bounds: CameraBounds) {
   return Math.max(0, bounds.halfWidthX - halfWidthAtCorner)
 }
 
-// Camara de seguimiento top-down. X se sigue SIN lag (suavizarlo introduce
-// un giro/yaw visible en el lookAt al moverse lateral). Y/Z si llevan lag,
-// lo que da el efecto de "alejarse un poco" al frenar.
-//
-// `bounds`, si se pasa, hace que la camara se detenga cuando se ve el borde
-// sur del piso y cuando se ve el muro del costado (el personaje sigue
-// caminando hasta el borde); vuelve a seguirlo cuando se aleja.
-//
-// Separado de ControllableCharacter para poder reusarlo en otro contexto
-// (una cutscene, una camara distinta por sala) sin arrastrar la logica de
-// movimiento/input del jugador.
+// Camara que sigue al personaje desde arriba. De lado va pegada (si no, se
+// tuerce); hacia atras va con un poco de retraso. Con `bounds` se frena al ver
+// los bordes de la sala. Va aparte pa poder usarla en otra cosa.
 export function useFollowCamera(groupRef: RefObject<Group | null>, bounds?: CameraBounds, enabled = true) {
   const { camera } = useThree()
   const lagX = useRef<number | null>(null)
@@ -77,8 +63,7 @@ export function useFollowCamera(groupRef: RefObject<Group | null>, bounds?: Came
     const group = groupRef.current
     if (!group || !enabled) return
 
-    // Posicion de MUNDO: el grupo vive dentro de un RigidBody, asi que su
-    // position local siempre es 0 — el que se mueve es el cuerpo fisico.
+    // Se usa la posicion real en el mundo, porque el que se mueve es el cuerpo fisico.
     group.getWorldPosition(worldPos)
 
     let followX = worldPos.x

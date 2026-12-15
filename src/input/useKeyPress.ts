@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react'
 import { isTyping } from './isTyping'
 
-// Cuenta pulsaciones "frescas" de una tecla (ignora auto-repeat al mantenerla
-// apretada). Pensado para triggers de una sola vez (saltar, atacar), no para
-// estado sostenido — para eso esta useArrowKeys.
+// Cuenta las veces que se oprime una tecla (mantenerla no suma). Pa cosas de una
+// vez como saltar; pa caminar esta useArrowKeys.
 export function useKeyPress(key: string) {
   const [count, setCount] = useState(0)
 

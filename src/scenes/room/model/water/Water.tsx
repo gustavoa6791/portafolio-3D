@@ -21,9 +21,8 @@ const waterMaterial = new ShaderMaterial({
 // Vertices por unidad de mundo
 const SEGMENTS_PER_UNIT = 6
 
-// Agua animada con GLSL (shaders.ts): un plano al nivel `position.y`, de
-// `size` = [ancho en x, fondo en z]. Se ve a traves de las rejillas de los
-// pisos (ver experience/floor.ts).
+// Agua animada (shaders.ts) a la altura `position.y`, de `size` [ancho, fondo].
+// Se ve por las rejillas.
 export function Water({ position, size }: { position: Vec3; size: [number, number] }) {
   useFrame(({ clock }) => {
     waterMaterial.uniforms.uTime.value = clock.elapsedTime
