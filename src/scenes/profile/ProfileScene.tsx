@@ -8,6 +8,7 @@ import { PROFILE } from './content'
 import { PROFILE_DECOR } from './decor'
 import { PROFILE_FLOOR } from './floor'
 import { ProfileScroll } from './ProfileScroll'
+import { RetroComputer } from './RetroComputer'
 import { HALF_EXTENT } from './scrollSize'
 import { PROFILE_WALLS } from './walls'
 
@@ -38,6 +39,8 @@ export function ProfileScene({ onNavigate }: SceneProps) {
         </group>
       </Interactable>
       <ProfileScroll position={SCROLL_POSITION} />
+      {/* Macintosh grande en el piso, arriba de la mesa del rincon de lectura (decor.ts). */}
+      <RetroComputer position={[9.6, 0, -1.4]} rotation={[0, 5.5, 0]} scale={15} />
       <DecorLayer items={PROFILE_DECOR} />
     </ModelRoom>
   )

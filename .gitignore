@@ -24,7 +24,7 @@ dist-ssr
 *.sw?
 
 # notas
-docs
+/docs
 
 # Copias de respaldo de Blender
 *.blend1

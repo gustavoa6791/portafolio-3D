@@ -1,6 +1,6 @@
 import { Html, useCursor } from '@react-three/drei'
 import { CuboidCollider, RigidBody } from '@react-three/rapier'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { Vec3 } from '../types'
 import { interaction } from './store'
@@ -13,7 +13,11 @@ type InteractableProps = {
   // Lo que se ve al acercarse.
   tooltip: { title: string; subtitle?: string }
   // Lo que se abre al interactuar (E, Enter o clic).
-  modal: ModalContent
+  modal?: ModalContent
+  // Si lo pones, E, Enter o clic hacen esto en vez de abrir el detalle.
+  onActivate?: () => void
+  // Texto de la tecla en el letrero (por defecto "ver detalle").
+  hint?: string
   // Distancia (en el piso) a la que se activa.
   radius?: number
   // Caja pa que no se atraviese [ancho, alto, fondo]. Sin ella se pasa derecho.
@@ -34,6 +38,8 @@ export function Interactable({
   position,
   tooltip,
   modal,
+  onActivate,
+  hint = 'ver detalle',
   radius = 2.4,
   solid,
   tooltipHeight = 3.2,
@@ -45,15 +51,20 @@ export function Interactable({
   const active = near || hovered
   useCursor(hovered)
 
+  const activate = useCallback(() => {
+    if (onActivate) onActivate()
+    else if (modal) interaction.open(modal)
+  }, [onActivate, modal])
+
   useEffect(() => {
     if (!near) return
     const onKey = (e: KeyboardEvent) => {
       if (e.repeat || interaction.isOpen()) return
-      if (e.code === 'KeyE' || e.code === 'Enter') interaction.open(modal)
+      if (e.code === 'KeyE' || e.code === 'Enter') activate()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [near, modal])
+  }, [near, activate])
 
   return (
     <RigidBody type="fixed" colliders={false} position={position} friction={0}>
@@ -74,7 +85,7 @@ export function Interactable({
         onPointerOut={() => setHovered(false)}
         onClick={(e) => {
           e.stopPropagation()
-          interaction.open(modal)
+          activate()
         }}
       >
         {children}
@@ -91,7 +102,7 @@ export function Interactable({
             <p className="tooltip-title">{tooltip.title}</p>
             {tooltip.subtitle && <p className="tooltip-sub">{tooltip.subtitle}</p>}
             <p className="tooltip-hint">
-              <kbd>E</kbd> o clic: ver detalle
+              <kbd>E</kbd> o clic: {hint}
             </p>
           </div>
         </Html>

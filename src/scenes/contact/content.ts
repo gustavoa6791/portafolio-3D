@@ -1,10 +1,11 @@
 import type { PedestalEntry } from '../../interaction'
 import type { ModalContent } from '../../interaction'
+import cvUrl from '../../docs/cv-gustavo-arango.pdf' // mi hoja de vida (src/docs)
 
 // Datos de contacto (HU-20 a HU-22, sacados del CV). El telefono no va porque la
 // pagina es publica.
 const EMAIL = 'gustavo.arango6791@gmail.com'
-const CV_FILE = 'cv-gustavo-arango.pdf'
+const CV_FILE = 'cv-gustavo-arango.pdf' // nombre con el que se descarga
 
 export const CONTACT_ENTRIES: PedestalEntry[] = [
   {
@@ -50,7 +51,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
       preview: { symbol: 'CV', matcap: 'ruby' },
       title: 'Hoja de vida',
       body: 'Experiencia, estudios y habilidades en un PDF.',
-      links: [{ label: 'Descargar CV (PDF)', href: `${import.meta.env.BASE_URL}${CV_FILE}`, download: CV_FILE }],
+      links: [{ label: 'Descargar CV (PDF)', href: cvUrl, download: CV_FILE }],
     },
   },
 ]

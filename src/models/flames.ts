@@ -12,8 +12,8 @@ export const flames: Partial<Record<DecorName, FlameSpot[]>> = {
   candleThin: [{ position: [0, 0.82, 0], height: 0.26 }],
   candleMelted: [{ position: [0, 0.65, 0], height: 0.26 }],
   candleTriple: [
-    { position: [0.15, 0.82, -0.08], height: 0.24 },
-    { position: [0.29, 0.58, 0.09], height: 0.2 },
-    { position: [-0.02, 0.65, 0.02], height: 0.22 },
+    { position: [0.24, 0.82, -0.05], height: 0.24 },
+    { position: [0.2, 0.585, 0.13], height: 0.2 },
+    { position: [-0.01, 0.65, 0.0], height: 0.22 },
   ],
 }

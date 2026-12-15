@@ -54,16 +54,16 @@ export const HUB_DECOR: DecorItem[] = [
 
   // --- Columnas a los lados del cruce. Nada alto al sur de una puerta ni pegado a
   // los lados, porque tapa la vista. Lo grande va al norte o en las esquinas.
-  { name: 'pillar', x: -3.9, z: 0 },
-  { name: 'pillar', x: 3.9, z: 0 },
+  { name: 'pillar', x: -5, z: 0 },
+  { name: 'pillar', x: 5, z: 0 },
   { name: 'column', x: -4, z: 9, scale: 1.8 },
   { name: 'column', x: 4, z: 9, scale: 1.8 },
 
   // --- Cruce del centro libre, con 4 antorchas a los lados (x = +-2.8).
-  { name: 'torch', x: -2.8, z: -1.3, y: 0.85, scale: 2, collide: false },
-  { name: 'torch', x: 2.8, z: -1.3, y: 0.85, scale: 2, collide: false },
-  { name: 'torch', x: -2.8, z: 1.3, y: 0.85, scale: 2, collide: false },
-  { name: 'torch', x: 2.8, z: 1.3, y: 0.85, scale: 2, collide: false },
+  { name: 'torch', x: -3.8, z: -1.3, y: 0.85, scale: 2, collide: false },
+  { name: 'torch', x: 3.8, z: -1.3, y: 0.85, scale: 2, collide: false },
+  { name: 'torch', x: -3.8, z: 1.3, y: 0.85, scale: 2, collide: false },
+  { name: 'torch', x: 3.8, z: 1.3, y: 0.85, scale: 2, collide: false },
 
   // --- Rincon noroeste (junto a la puerta de Perfil): mesa con sillas y velas.
   { name: 'tableMedium', x: -11.5, z: -9.3, scale: 1.5 },

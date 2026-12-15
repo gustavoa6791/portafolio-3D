@@ -27,11 +27,11 @@ export const PROFILE_DECOR: DecorItem[] = [
 
   // Rincon de lectura, a la derecha: mesa con dos sillas y lo que hay encima.
   // La cara de la mesa queda a 1.0 * scale + 0.05 del piso.
-  { name: 'tableMediumTablecloth', x: 9, z: 2, scale: 1.5 },
-  { name: 'chair', x: 9, z: 4.1, rot: 180, scale: 1.5 },
-  { name: 'chair', x: 9, z: -0.1, scale: 1.5 },
-  { name: 'candleTriple', x: 9, z: 2, y: 1.55, scale: 1.5, collide: false },
-  { name: 'plateFoodA', x: 8.2, z: 2.4, y: 1.55, scale: 1.5, collide: false },
+  { name: 'tableMediumTablecloth', x: 9, z: 9, scale: 1.5 },
+  { name: 'chair', x: 9, z: 6.1, rot: 180, scale: 1.5 },
+  { name: 'chair', x: 6.8, z: 9.1, scale: 1.5, rot:180 },
+  { name: 'candleTriple', x: 9.5, z: 9, y: 1.55, scale: 1.5, collide: false },
+  { name: 'plateFoodA', x: 8.2, z: 9.4, y: 1.55, scale: 1.5, collide: false },
 
   // Rincon del tesoro, abajo a la izquierda: cofre de oro con pilas de monedas.
   { name: 'chestGold', x: -10, z: 7, open: 110, scale: 1.7 },

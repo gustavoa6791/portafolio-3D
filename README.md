@@ -24,6 +24,8 @@ La sala **Estudios** se dibuja con WebGPU y TSL (WebGL2 si el navegador no tiene
 
 Las peanas de Estudios y Proyectos muestran objetos propios modelados en Blender, con textura pintada; Habilidades usa matcap. Al cambiar de sala el fundido espera a que la nueva esté lista, y la barra de carga solo aparece si tarda.
 
+En Perfil, la Macintosh muestra una animación y, con `E` cerca, cambia entre ella y los videos de `src/video/`. Al abrir un detalle se ve el objeto 3D grande a un lado. En Habilidades, las baldosas con púas son sólidas y empujan al personaje.
+
 ## Estructura (`src/`)
 
 | Carpeta | Contenido |
@@ -38,6 +40,7 @@ Las peanas de Estudios y Proyectos muestran objetos propios modelados en Blender
 | `shaders/` | Shaders, separados en `glsl/` (agua y llama) y `tsl/` (llama y núcleo) |
 | `tsl/` | Renderizador WebGPU y panel de la sala Estudios |
 | `assets/Custom/` | Modelos propios hechos en Blender (fuentes en `blender/`) |
+| `video/`, `docs/` | Videos de la pantalla de la Mac y mi hoja de vida (PDF) |
 
 ## Agregar una sala
 
