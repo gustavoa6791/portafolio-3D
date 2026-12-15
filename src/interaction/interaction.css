@@ -64,6 +64,38 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
 
+.modal--wide {
+  width: min(900px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 26px;
+}
+
+.modal-preview {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: min(420px, 62vh);
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 40%, #3b4560, #1b2030);
+  cursor: grab;
+  overflow: hidden;
+}
+
+.modal-preview:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 720px) {
+  .modal--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-preview {
+    height: 240px;
+  }
+}
+
 .modal-close {
   position: absolute;
   top: 12px;

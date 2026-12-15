@@ -10,6 +10,7 @@ import { useKeyPress } from '../input'
 import type { Vec3 } from '../types'
 import { useFollowCamera } from './useFollowCamera'
 import { PLAYER_NAME } from './isPlayer'
+import { readKnockback } from './knockback'
 import { useGroundSnap } from './useGroundSnap'
 import { useMovementInput } from './useMovementInput'
 import type { CameraBounds } from './useFollowCamera'
@@ -56,6 +57,12 @@ export function ControllableCharacter({
   useFrame(() => {
     const rigidBody = body.current
     if (!rigidBody || !group.current) return
+    const knock = readKnockback()
+    if (knock) {
+      // Rebote: manda el teclado a un lado hasta que termine.
+      rigidBody.setLinvel({ x: knock.x, y: groundSnap(rigidBody, knock.x, knock.z), z: knock.z }, true)
+      return
+    }
     const { x, z } = readInput()
     const moving = x !== 0 || z !== 0
     if (moving !== isMovingRef.current) {

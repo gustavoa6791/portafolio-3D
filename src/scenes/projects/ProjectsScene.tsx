@@ -17,7 +17,7 @@ const ENTRIES: PedestalEntry[] = PROJECTS.map((p, i) => ({
   item: p.item,
   matcap: p.matcap,
   tooltip: { title: p.title },
-  modal: { title: p.title, body: p.summary, tags: p.tags, links: p.links },
+  modal: { title: p.title, body: p.summary, tags: p.tags, links: p.links, preview: { item: p.item, matcap: p.matcap } },
 }))
 
 // Sala Proyectos: las peanas estan arriba, en el balcon.

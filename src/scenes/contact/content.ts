@@ -12,7 +12,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
     symbol: '@',
     matcap: 'gold',
     tooltip: { title: 'Correo', subtitle: EMAIL },
-    modal: { title: 'Correo', body: EMAIL, links: [{ label: 'Escribir un correo', href: `mailto:${EMAIL}` }] },
+    modal: { preview: { symbol: '@', matcap: 'gold' }, title: 'Correo', body: EMAIL, links: [{ label: 'Escribir un correo', href: `mailto:${EMAIL}` }] },
   },
   {
     id: 'linkedin',
@@ -20,6 +20,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
     matcap: 'sapphire',
     tooltip: { title: 'LinkedIn', subtitle: 'in/gustavo-arango-dev' },
     modal: {
+      preview: { symbol: 'in', matcap: 'sapphire' },
       title: 'LinkedIn',
       body: 'linkedin.com/in/gustavo-arango-dev',
       links: [{ label: 'Abrir perfil', href: 'https://www.linkedin.com/in/gustavo-arango-dev' }],
@@ -31,6 +32,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
     matcap: 'silver',
     tooltip: { title: 'GitHub', subtitle: 'gustavoa6791' },
     modal: {
+      preview: { symbol: '</>', matcap: 'silver' },
       title: 'GitHub',
       body: 'github.com/gustavoa6791',
       links: [
@@ -45,6 +47,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
     matcap: 'ruby',
     tooltip: { title: 'Descargar CV', subtitle: 'PDF' },
     modal: {
+      preview: { symbol: 'CV', matcap: 'ruby' },
       title: 'Hoja de vida',
       body: 'Experiencia, estudios y habilidades en un PDF.',
       links: [{ label: 'Descargar CV (PDF)', href: `${import.meta.env.BASE_URL}${CV_FILE}`, download: CV_FILE }],
@@ -53,6 +56,7 @@ export const CONTACT_ENTRIES: PedestalEntry[] = [
 ]
 
 export const MESSAGE_MODAL: ModalContent = {
+  preview: { decor: 'buzon' },
   title: 'Enviar un mensaje',
   meta: ['Se abre tu app de correo con el mensaje listo.'],
   form: { to: EMAIL },

@@ -24,7 +24,7 @@ const ENTRIES: PedestalEntry[] = STUDIES.map((s) => ({
   id: s.title,
   item: s.item,
   tooltip: { title: s.title, subtitle: s.institution },
-  modal: { title: s.title, meta: [s.institution, s.date], body: s.detail },
+  modal: { title: s.title, meta: [s.institution, s.date], body: s.detail, preview: { item: s.item } },
 }))
 
 export function StudiesScene({ onNavigate }: SceneProps) {

@@ -1,7 +1,10 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { ContactForm } from './ContactForm'
 import { interaction, useDetailModal } from './store'
 import './interaction.css'
+
+// El visor 3D se descarga solo cuando se abre una ventana con modelo.
+const ModelPreview = lazy(() => import('./ModelPreview'))
 
 // La ventana de detalle. Se cierra con Esc, la X o clic afuera. Mientras esta
 // abierta el personaje no se mueve.
@@ -21,10 +24,18 @@ export function DetailModal() {
 
   return (
     <div className="modal-backdrop" onClick={interaction.close}>
-      <div className="modal" role="dialog" aria-modal="true" aria-label={content.title} onClick={(e) => e.stopPropagation()}>
+      <div className={`modal${content.preview ? ' modal--wide' : ''}`} role="dialog" aria-modal="true" aria-label={content.title} onClick={(e) => e.stopPropagation()}>
         <button className="modal-close" onClick={interaction.close} aria-label="Cerrar" autoFocus>
           ✕
         </button>
+        {content.preview && (
+          <div className="modal-preview">
+            <Suspense fallback={null}>
+              <ModelPreview {...content.preview} />
+            </Suspense>
+          </div>
+        )}
+        <div className="modal-main">
         <h2 className="modal-title">{content.title}</h2>
         {content.meta?.map((line) => (
           <p key={line} className="modal-meta">
@@ -57,6 +68,7 @@ export function DetailModal() {
           </div>
         )}
         {content.form && <ContactForm to={content.form.to} />}
+        </div>
       </div>
     </div>
   )

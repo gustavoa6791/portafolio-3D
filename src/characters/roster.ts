@@ -10,7 +10,7 @@ import rogueHoodedImg from '../assets/Characters/previews/rogueHooded.png'
 // assets/Characters/previews/.
 export const ROSTER = [
   { id: 'rogueHooded', name: 'Encapuchado', image: rogueHoodedImg, Character: RogueHooded },
-  { id: 'rogue', name: 'Pícaro', image: rogueImg, Character: Rogue },
+  { id: 'rogue', name: 'Rebelde', image: rogueImg, Character: Rogue },
   { id: 'knight', name: 'Caballero', image: knightImg, Character: Knight },
   { id: 'barbarian', name: 'Bárbaro', image: barbarianImg, Character: Barbarian },
   { id: 'mage', name: 'Mago', image: mageImg, Character: Mage },

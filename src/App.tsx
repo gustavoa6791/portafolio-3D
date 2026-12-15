@@ -9,7 +9,7 @@ import { SunLight } from './lighting/SunLight'
 import { LoadingScreen, OnReady } from './loading'
 import { FADE_MS, SceneFade, useSceneNavigation } from './navigation'
 import { ResetButton } from './physics/ResetButton'
-import { ControllableCharacter } from './player'
+import { ControllableCharacter, DamageFlash } from './player'
 import { ROOM_CAMERA_BOUNDS, SCENES } from './scenes'
 import type { SceneId } from './scenes'
 import { useTslState } from './tsl/store'
@@ -68,6 +68,7 @@ function App() {
       <CharacterPicker />
       {gpu && <TslHud />}
       <DetailModal />
+      <DamageFlash />
       <LoadingScreen ready={!pending} firstLoad={readyScene === null} />
       {/* Sigue en negro hasta que la sala nueva (y su renderizador) este lista. */}
       <SceneFade active={fading || (readyScene !== null && pending)} durationMs={FADE_MS} />

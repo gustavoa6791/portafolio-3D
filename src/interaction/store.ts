@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import type { DecorName, ItemName, MatcapName } from '../models'
 
 // Contenido del modal de detalle (el estado "interactuar" de los wireframes).
 export type ModalContent = {
@@ -10,6 +11,9 @@ export type ModalContent = {
   bullets?: string[]
   tags?: string[]
   links?: { label: string; href: string; download?: string }[]
+  // Modelo 3D grande al lado del texto (se puede girar con el mouse).
+  // Puede ser un objeto (`item`), un decorado (`decor`) o letras 3D (`symbol`).
+  preview?: { item?: ItemName; decor?: DecorName; symbol?: string; matcap?: MatcapName }
   // Formulario de contacto (ver ContactForm.tsx): `to` es el destinatario.
   form?: { to: string }
 }

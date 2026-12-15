@@ -18,7 +18,7 @@ const ENTRIES: PedestalEntry[] = EXPERIENCE.map((e) => ({
   id: `${e.company}-${e.role}`,
   item: e.item,
   tooltip: { title: e.role, subtitle: e.company },
-  modal: { title: e.role, meta: [e.company, e.period], bullets: e.bullets, tags: e.stack },
+  modal: { title: e.role, meta: [e.company, e.period], bullets: e.bullets, tags: e.stack, preview: { item: e.item } },
 }))
 
 export function ExperienceScene({ onNavigate }: SceneProps) {
