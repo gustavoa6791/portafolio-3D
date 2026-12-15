@@ -31,12 +31,14 @@ export const STUDIES_DECOR: DecorItem[] = [
   { name: 'candleTriple', x: -10.5, z: 1, y: 1.55, scale: 1.5, collide: false },
   { name: 'bottleAGreen', x: -11, z: 3.8, y: 1.55, scale: 1.5, collide: false },
 
-  // Mesa larga con mantel, a la derecha, con sillas.
-  { name: 'tableLongTablecloth', x: 10.5, z: 2.2, scale: 1.5 },
-  { name: 'chair', x: 8.1, z: 0.4, rot: 90, scale: 1.5 },
-  { name: 'chair', x: 8.1, z: 3.6, rot: 90, scale: 1.5 },
-  { name: 'plateStack', x: 10.5, z: 1, y: 1.55, scale: 1.5, collide: false },
-  { name: 'candleTriple', x: 10.5, z: 3.4, y: 1.55, scale: 1.5, collide: false },
+  // Mesa larga con mantel, a la derecha: acostada (de lado a lado) y con un
+  // extremo pegado al muro derecho (su cara interna esta en x = 13.5). Mide 5.6
+  // de largo x 2.8 de fondo. La cara de la mesa queda a 1.45 del piso.
+  { name: 'tableLongTablecloth', x: 10.7, z: 2.2, rot: 90, scale: 1.4 },
+  { name: 'chair', x: 9.1, z: 4.4, rot: 180, scale: 1.5 },
+  { name: 'chair', x: 12, z: 4.4, rot: 180, scale: 1.5 },
+  { name: 'plateStack', x: 12, z: 2.2, y: 1.45, scale: 1.4, collide: false },
+  { name: 'candleTriple', x: 9.2, z: 2.2, y: 1.45, scale: 1.4, collide: false },
 
   // Velas en el suelo, a los lados de las peanas.
   { name: 'candleTriple', x: -7.2, z: -3, scale: 2.2, collide: false },

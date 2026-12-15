@@ -16,12 +16,12 @@ export const STUDIES: Study[] = [
     date: 'Sustentación de Proyecto de Grado próxima',
     detail:
       'Enfoque: Sistemas de Recuperación de Información (RAG) y Procesamiento de Lenguaje Natural (NLP).',
-    item: 'spellbookOpen',
+    item: 'bookOpen',
   },
   {
     title: 'Tecnología en Sistemas de Información',
     institution: 'Universidad del Valle — Cali, Colombia',
     date: 'Graduado — Mayo, 2020',
-    item: 'spellbookClosed',
+    item: 'bookClosed',
   },
 ]

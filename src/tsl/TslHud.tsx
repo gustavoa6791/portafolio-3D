@@ -1,16 +1,16 @@
 import { useEffect } from 'react'
 import { isTyping } from '../input'
 import { interaction } from '../interaction'
-import { PALETTES, tslStore, useTslState } from './store'
+import { MAX_AMPLITUDE, MAX_SPEED, PALETTES, tslStore, useTslState } from './store'
 import './tsl.css'
 
 const clamp = (v: number, max: number) => Math.round(Math.min(Math.max(v, 0), max) * 100) / 100
 
 const ACTIONS: Record<string, () => void> = {
-  KeyQ: () => tslStore.set({ speed: clamp(tslStore.get().speed + 0.25, 3) }),
-  KeyA: () => tslStore.set({ speed: clamp(tslStore.get().speed - 0.25, 3) }),
-  KeyW: () => tslStore.set({ amplitude: clamp(tslStore.get().amplitude + 0.05, 0.8) }),
-  KeyZ: () => tslStore.set({ amplitude: clamp(tslStore.get().amplitude - 0.05, 0.8) }),
+  KeyQ: () => tslStore.set({ speed: clamp(tslStore.get().speed - 0.25, MAX_SPEED) }),
+  KeyW: () => tslStore.set({ speed: clamp(tslStore.get().speed + 0.25, MAX_SPEED) }),
+  KeyZ: () => tslStore.set({ amplitude: clamp(tslStore.get().amplitude - 0.05, MAX_AMPLITUDE) }),
+  KeyX: () => tslStore.set({ amplitude: clamp(tslStore.get().amplitude + 0.05, MAX_AMPLITUDE) }),
   KeyC: () => tslStore.set({ palette: (tslStore.get().palette + 1) % PALETTES.length }),
   KeyV: () => tslStore.set({ orbit: !tslStore.get().orbit }),
   KeyR: () => tslStore.reset(),
@@ -34,14 +34,14 @@ export function TslHud() {
 
   return (
     <aside className="tsl-hud">
-      <p className="tsl-title">Núcleo TSL{backend && ` · ${backend}`}</p>
+      <p className="tsl-title">{backend ? `Sala renderizada con ${backend} · Núcleo TSL` : 'Núcleo TSL'}</p>
       <p>
         <kbd>Q</kbd>
-        <kbd>A</kbd> Velocidad <b>{speed.toFixed(2)}</b>
+        <kbd>W</kbd> Velocidad <b>{speed.toFixed(2)}</b>
       </p>
       <p>
-        <kbd>W</kbd>
-        <kbd>Z</kbd> Deformación <b>{amplitude.toFixed(2)}</b>
+        <kbd>Z</kbd>
+        <kbd>X</kbd> Deformación <b>{amplitude.toFixed(2)}</b>
       </p>
       <p>
         <kbd>C</kbd> Color

@@ -8,6 +8,10 @@ export const PALETTES = [
   ['#b8320a', '#ffd166'],
 ]
 
+// Topes de los controles del teclado (ver TslHud).
+export const MAX_SPEED = 6
+export const MAX_AMPLITUDE = 2
+
 const DEFAULTS = { speed: 1, amplitude: 0.35, palette: 0 }
 
 type TslState = typeof DEFAULTS & { orbit: boolean; backend: string }

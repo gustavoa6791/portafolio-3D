@@ -8,7 +8,7 @@ import { Label } from '../effects/Label'
 import { createOrb } from '../shaders/tsl/orb'
 import { PALETTES, tslStore, useTslState } from './store'
 
-const POSITION: [number, number, number] = [0, 3.6, -7]
+const POSITION: [number, number, number] = [7, 2.4, 9]
 
 // La bola de energia de Estudios, con particulas (ver shaders/tsl/orb.ts).
 export default function TslCore() {
@@ -60,6 +60,7 @@ export default function TslCore() {
           </Label>
         </Billboard>
       </group>
+      <primitive object={orb.motes} />
       {orbit && <OrbitControls target={POSITION} enablePan={false} minDistance={5} maxDistance={20} maxPolarAngle={Math.PI / 2.1} />}
     </>
   )
